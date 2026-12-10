@@ -1,15 +1,15 @@
 
-const { sql } = require("../config/db");
+const { pool } = require("../config/db");
 
 const getServices = async (req, res) => {
     try {
-        const result = await sql.query(`
+        const [rows] = await pool.query(`
             SELECT *
             FROM Services
             WHERE IsActive = 1
         `);
 
-        res.status(200).json(result.recordset);
+        res.status(200).json(rows);
 
     } catch (error) {
         res.status(500).json({
