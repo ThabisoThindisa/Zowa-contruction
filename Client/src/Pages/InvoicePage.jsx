@@ -98,9 +98,9 @@ export default function InvoicePage() {
     return (
         <>
             <PageHero
-                eyebrow="PLANT AND MACHINERY HIRE"
-                title={<>Reliable Plant Hire Solutions <br />for Every Project.</>}
-                description="Reliable Plant Hire Solutions for Every Project."
+                eyebrow="BOQ – Bill of Quantities"
+                title={<>Bill of Quantities Management.</>}
+                description="Create, manage and review detailed Bills of Quantities for plant hire, equipment hire, maintenance and civil construction services."
                 image="contact"
             />
             <div className="boq-container">
@@ -164,7 +164,17 @@ export default function InvoicePage() {
                             />
 
                             <label>
-                                BOQ Date
+                                BOQ Start Date
+                                <input
+                                    type="date"
+                                    name="boqDate"
+                                    value={form.boqDate}
+                                    onChange={updateForm}
+                                    required
+                                />
+                            </label>
+                            <label>
+                                BOQ End Date
                                 <input
                                     type="date"
                                     name="boqDate"
@@ -321,7 +331,7 @@ export default function InvoicePage() {
                     <section className="boq-section">
                         <h3>3. Cost Summary</h3>
 
-                        <div className="boq-summary">
+                        <div className="boq-summary" style={{ marginLeft: "0.5cm" }}>
                             <p>
                                 Subtotal:
                                 <strong>R {subtotal.toFixed(2)}</strong>

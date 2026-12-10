@@ -3,9 +3,9 @@
     max-width: 1200px;
     margin: 30px auto;
     padding: 25px;
-    background: #fff;
+    background: #486581;
     border-radius: 10px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 3px 15px rgba(212, 60, 60, 0.08);
     color: #26352d;
 }
 
@@ -25,7 +25,7 @@
 .boq-header {
     text-align: center;
     padding: 25px 0;
-    border-bottom: 2px solid #dce4df;
+    border-bottom: 2px solid #252525;
     margin-bottom: 25px;
 }
 
@@ -75,7 +75,10 @@
 }
 
 .boq-table select, 
-.boq-section textarea,
+.boq-section textarea{
+  width: 95%;  
+border-radius: 8px;
+}
 .boq-summary input {
     width: 100%;
     padding: 11px;
