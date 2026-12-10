@@ -4,9 +4,10 @@ import ArrowIcon from "./ArrowIcon.jsx";
 
 const navigation = [
   { label: "About us", href: "/about" },
-  { label: "What we do", href: "/services" },
+  { label: "Our Services", href: "/services" },
   { label: "Our projects", href: "/projects" },
   { label: "Contact", href: "/contact" },
+  { label: "Profile", href: "/profile" },
 ];
 
 function Brand({ footer = false }) {
@@ -57,10 +58,15 @@ function SiteHeader({ activePath }) {
             {item.label}
           </Link>
         ))}
+        <div className="mobile-auth-links">
+          <Link to="/login" onClick={closeMenu}>Sign in</Link>
+          <Link to="/register" onClick={closeMenu}>Create account</Link>
+        </div>
       </nav>
-      <Link className="header-cta" to="/contact">
-        Let&apos;s talk <ArrowIcon diagonal />
-      </Link>
+      <div className="header-actions">
+        <Link className="header-login" to="/login">Sign in</Link>
+        <Link className="header-cta" to="/register">Create account <ArrowIcon diagonal /></Link>
+      </div>
     </header>
   );
 }
@@ -94,6 +100,9 @@ export default function StructuralLayout() {
     "/services": "What we do",
     "/projects": "Our projects",
     "/contact": "Contact",
+    "/profile": "Profile",
+    "/login": "Sign in",
+    "/register": "Create account",
   };
 
   useEffect(() => {

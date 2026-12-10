@@ -1,16 +1,20 @@
 import React from "react";
 import { Callout } from "../App.jsx";
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
-import ServicesGrid from "../components/ServicesGrid.jsx";
+import ServicesGrid from "./Sections/ServicesGrid.jsx";
+import BOQ from "./Sections/BOQ.jsx"
+import image from '../../images/new-recently-built-highway-brcko-district-bosnia-herzegovina.jpg'
+
 
 export default function ServicesPage() {
+
     return (
         <>
             <PageHero
-                eyebrow="WHAT WE DO"
+                eyebrow="Service Gallery"
                 title={<>From first plan<br />to final handover.</>}
                 description="A trusted partner for civil engineering, infrastructure, construction and project delivery across South Africa."
-                image="services"
+                image={image}
             />
             <section className="services-section services-page-section">
                 <div className="page-width">
@@ -21,6 +25,11 @@ export default function ServicesPage() {
                     <ServicesGrid />
                 </div>
             </section>
+            <main>
+                <section className="boq-section">
+                    <BOQ />
+                </section>
+            </main>
             <section className="process-section page-width">
                 <div className="inner-section-heading">
                     <Eyebrow>HOW WE WORK</Eyebrow>

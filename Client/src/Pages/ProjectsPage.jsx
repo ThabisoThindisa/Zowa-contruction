@@ -1,6 +1,6 @@
 import React from "react";
 import { Callout } from "../App.jsx";
-import ProjectGallery from '../components/ProjectGallery.jsx';
+import ProjectGallery from './Sections/ProjectGallery.jsx';
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
 import Stats from '../components/Stats.jsx';
 

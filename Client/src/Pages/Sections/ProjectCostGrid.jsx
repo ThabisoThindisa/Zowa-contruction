@@ -1,0 +1,83 @@
+
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import "../../css/ProjectCostGrid.css";
+const costOptions = [
+    {
+        id: 1,
+        title: "Create BOQ",
+        description: "Create a new Bill of Quantities for your construction project.",
+        icon: "📋",
+        link: "/boq/create"
+    },
+    {
+        id: 2,
+        title: "Cost Calculator",
+        description: "Calculate material quantities, labour costs and project expenses.",
+        icon: "🧮",
+        link: "/boq/calculator"
+    },
+    {
+        id: 3,
+        title: "My BOQs",
+        description: "View, manage and update your saved Bills of Quantities.",
+        icon: "📁",
+        link: "/boq/my-boqs"
+    },
+    {
+        id: 4,
+        title: "Request BOQ",
+        description: "Submit your project details and request a professional cost estimate.",
+        icon: "📄",
+        link: "/boq/request"
+    }
+];
+
+export default function ProjectCostGrid() {
+    const navigate = useNavigate();
+
+    return (
+        <section className="project-cost-section">
+            <div className="project-cost-header">
+                <span className="section-eyebrow">BOQ MANAGEMENT</span>
+                <h2>Manage Your Project Costs</h2>
+                <p>
+                    Create estimates, calculate project expenses and manage
+                    your Bills of Quantities in one place.
+                </p>
+            </div>
+
+            <div className="project-cost-grid">
+                {costOptions.map((option) => (
+                    <article
+                        className="project-cost-card"
+                        key={option.id}
+                        onClick={() => navigate(option.link)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                navigate(option.link);
+                            }
+                        }}
+                    >
+                        <div className="project-cost-icon">
+                            <span>{option.icon}</span>
+                        </div>
+
+                        <div className="project-cost-content">
+                            <h3>{option.title}</h3>
+                            <p>{option.description}</p>
+                        </div>
+
+                        <div className="project-cost-link">
+                            <span>Explore service</span>
+                            <span>→</span>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </section>
+    );
+}

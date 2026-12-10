@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import ArrowIcon from "./components/ArrowIcon.jsx";
 import { Eyebrow } from "./components/PageHero.jsx";
-import ProjectGallery from "./components/ProjectGallery.jsx";
-import ServicesGrid from "./components/ServicesGrid.jsx";
+import ProjectGallery from "./Pages/Sections/ProjectGallery.jsx"
+import ServicesGrid from "./Pages/Sections/ServicesGrid.jsx";
 import Stats from "./components/Stats.jsx";
 
 export function HomePage() {

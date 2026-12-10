@@ -8,6 +8,8 @@ import AboutPage from "./src/Pages/AboutPage";
 import Services from "./src/Pages/ServicesPage";
 import Projects from "./src/Pages/ProjectsPage";
 import Contact from "./src/Pages/ContactPage";
+import AuthPage from "./src/Pages/AuthPage";
+import ProfilePage from "./src/Pages/ProfilePage";
 
 function AppRoutes() {
     return (
@@ -19,6 +21,9 @@ function AppRoutes() {
                     <Route path="/services" element={<Services />} />
                     <Route path="/projects" element={<Projects />} />
                     <Route path="/contact" element={<Contact />} />
+                    <Route path="/profile" element={<ProfilePage />} />
+                    <Route path="/login" element={<AuthPage mode="login" />} />
+                    <Route path="/register" element={<AuthPage mode="register" />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Route>
             </Routes>

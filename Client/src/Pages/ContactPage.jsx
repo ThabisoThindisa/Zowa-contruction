@@ -18,7 +18,7 @@ export default function ContactPage() {
                     <Eyebrow>START A CONVERSATION</Eyebrow>
                     <h2>We&apos;re ready<br />to listen.</h2>
                     <p>Share a few details about your project and our team will be in touch. You can also reach us directly by email.</p>
-                    <a href="mailto:hello@civitech.co.za" className="contact-email">hello@civitech.co.za <ArrowIcon diagonal /></a>
+                    <a href="info@zowa.co.za" className="contact-email">hello@civitech.co.za <ArrowIcon diagonal /></a>
                     <div className="contact-detail">
                         <span>OUR APPROACH</span>
                         <p>Every enquiry gets a thoughtful response from a real person on our team.</p>

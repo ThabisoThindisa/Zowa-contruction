@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import ArrowIcon from "./ArrowIcon.jsx";
-import { services } from "./siteData.js";
+import ArrowIcon from "../../components/ArrowIcon.jsx";
+import { services } from "../../components/siteData.js";
 
 function ServiceIcon({ name }) {
     const paths = {
@@ -47,7 +47,7 @@ function ServiceIcon({ name }) {
 export default function ServicesGrid({ compact = false }) {
     const listedServices = compact ? services.slice(0, 3) : services;
     return (
-        <div className={`services-grid${compact ? " services-grid--compact" : ""}`}>
+        <div className={"services-grid" + (compact ? " services-grid--compact" : "")}>
             {listedServices.map((service) => (
                 <article className="service-card" key={service.number}>
                     <div className="service-card-top">
