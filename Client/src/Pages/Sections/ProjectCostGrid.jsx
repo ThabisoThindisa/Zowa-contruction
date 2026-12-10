@@ -2,13 +2,14 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import "../../css/ProjectCostGrid.css";
+
 const costOptions = [
     {
         id: 1,
         title: "Create BOQ",
         description: "Create a new Bill of Quantities for your construction project.",
         icon: "📋",
-        link: "/boq/create"
+        link: "/Invoices"
     },
     {
         id: 2,
@@ -26,6 +27,13 @@ const costOptions = [
     },
     {
         id: 4,
+        title: "Plant hire",
+        description: "We offer access to a range of heavy machinery and construction equipment to support excavation, earthworks, road construction, material handling and site preparation.",
+        icon: "🚛",
+        link: "/Vehicles"
+    },
+    {
+        id: 5,
         title: "Request BOQ",
         description: "Submit your project details and request a professional cost estimate.",
         icon: "📄",

@@ -10,7 +10,7 @@
   font-weight: 400;
   --paper: #f6f5f1;
   --ink: #202821;
-  --forest: #293d32;
+  --forest: #35566F;
   --orange: #e7834e;
   --muted: #767b73;
   --line: #deded7;
@@ -871,7 +871,7 @@ textarea:focus-visible {
 
 .site-footer {
   color: #e9ebe5;
-  background: #202d25;
+  background: #142B45;
 }
 
 .footer-main {
