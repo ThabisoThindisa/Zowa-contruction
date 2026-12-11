@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "../css/Invoice.css";
 import PageHero from "../components/PageHero.jsx";
+import BOQImage from "../../images/asian-woman-working-through-paperwork.jpg"
 
 export default function InvoicePage() {
     const [form, setForm] = useState({
@@ -101,7 +102,7 @@ export default function InvoicePage() {
                 eyebrow="BOQ – Bill of Quantities"
                 title={<>Bill of Quantities Management.</>}
                 description="Create, manage and review detailed Bills of Quantities for plant hire, equipment hire, maintenance and civil construction services."
-                image="contact"
+                image={BOQImage}
             />
             <div className="boq-container">
                 <form onSubmit={handleSubmit}>
@@ -116,36 +117,7 @@ export default function InvoicePage() {
                         <h3>1. Client Information</h3>
 
                         <div className="boq-grid">
-                            <input
-                                name="clientName"
-                                placeholder="Client Name"
-                                value={form.clientName}
-                                onChange={updateForm}
-                                required
-                            />
 
-                            <input
-                                name="companyName"
-                                placeholder="Company Name"
-                                value={form.companyName}
-                                onChange={updateForm}
-                            />
-
-                            <input
-                                name="contactNumber"
-                                placeholder="Contact Number"
-                                value={form.contactNumber}
-                                onChange={updateForm}
-                                required
-                            />
-
-                            <input
-                                type="email"
-                                name="email"
-                                placeholder="Email Address"
-                                value={form.email}
-                                onChange={updateForm}
-                            />
 
                             <input
                                 name="projectName"
@@ -257,10 +229,7 @@ export default function InvoicePage() {
                                                         <option>Hour</option>
                                                         <option>Week</option>
                                                         <option>Month</option>
-                                                        <option>Job</option>
-                                                        <option>Unit</option>
-                                                        <option>KM</option>
-                                                        <option>Load</option>
+
                                                     </select>
                                                 </td>
 

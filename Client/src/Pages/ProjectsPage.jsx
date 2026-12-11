@@ -3,6 +3,7 @@ import { Callout } from "../App.jsx";
 import ProjectGallery from './Sections/ProjectGallery.jsx';
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
 import Stats from '../components/Stats.jsx';
+import ProjectImage from "../../images/steel-pipelines-cables-plant.jpg"
 
 export default function ProjectsPage() {
     return (
@@ -11,7 +12,7 @@ export default function ProjectsPage() {
                 eyebrow="SELECTED WORK"
                 title={<>Good plans.<br />Grounded results.</>}
                 description="A selection of the places and infrastructure our teams are proud to help bring to life."
-                image="projects"
+                image={ProjectImage}
             />
             <section className="projects-section page-width projects-page-section">
                 <div className="section-topline projects-heading">

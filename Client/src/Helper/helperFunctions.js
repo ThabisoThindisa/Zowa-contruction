@@ -19,3 +19,21 @@ export const GetAllEntry = async (urlName) => {
     throw error;
   }
 };
+
+//-----------------Add entry to the database ----------------
+export const addEntryRequest = async (myEntry,urlName) => {
+    const isFormData = myEntry instanceof FormData;
+    const response = await fetch(API_URL + urlName, {
+        method: 'POST',
+        credentials: 'include',
+        headers: isFormData ? undefined : {
+            'Content-Type': 'application/json'
+        },
+        body: isFormData ? myEntry : JSON.stringify(myEntry)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        throw new Error(data.message || 'Unable to add request.');
+    }
+    return data;
+};

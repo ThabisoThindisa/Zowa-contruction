@@ -2,9 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import ArrowIcon from "../components/ArrowIcon.jsx";
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
-
-//Plant hire images
-import ExcavatorsImage from '../../images/heavy-excavator-digging-day-light.jpg'
+import Bull from "../../images/Plant/Bulldozer.png"
 
 
 import "../css/ProjectCostGrid.css"
@@ -28,8 +26,8 @@ const costOptions = [
         id: 3,
         title: "Bulldozers",
         description: "Used for land clearing, soil pushing, ground preparation and large-scale earthworks.",
-        Image: "",
-        link: "/services"
+        // Image: "../../images/Plant/Bulldozer.png"
+        image: '../../images/heavy-excavator-digging-day-light.jpg'
     },
     {
         id: 4,
