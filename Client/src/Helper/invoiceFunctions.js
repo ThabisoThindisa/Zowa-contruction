@@ -3,7 +3,7 @@ export const createBOQItem = () => ({
     vehicleRequestId: "",
     type: "Plant Hire",
     description: "",
-    unit: "Day",
+    unit: 1,
     quantity: 1,
     rate: 0
 });
@@ -26,7 +26,7 @@ export const removeBOQItem = (items, index) => {
 export const calculateBOQTotals = (items, vatRate) => {
     const subtotal = items.reduce(
         (total, item) =>
-            total + Number(item.quantity) * Number(item.rate),
+            total + Number(item.quantity) * Number(item.rate) * Number(item.unit),
         0
     );
 

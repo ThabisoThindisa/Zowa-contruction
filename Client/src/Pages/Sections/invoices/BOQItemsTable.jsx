@@ -46,7 +46,7 @@ export default function BOQItemsTable({
                         <tr>
                             <th>Vehicle Type</th>
                             <th>Description</th>
-                            <th>Unit</th>
+                            <th>Unit (Days) </th>
                             <th>Quantity</th>
                             <th>Rate (R)</th>
                             <th>Amount (R)</th>
@@ -58,7 +58,7 @@ export default function BOQItemsTable({
                         {items.map((item, index) => {
                             const amount =
                                 Number(item.quantity) *
-                                Number(item.rate);
+                                Number(item.rate) * Number(item.unit);
 
                             return (
                                 <tr key={index}>
@@ -76,7 +76,7 @@ export default function BOQItemsTable({
 
                                                 if (vehicle) {
                                                     updateItem(index, "description", vehicle.MachineryDescription || "");
-                                                    updateItem(index, "unit", "Day");
+                                                    updateItem(index, "unit", vehicle.unit ?? 1);
                                                     updateItem(index, "quantity", vehicle.Quantity ?? 1);
                                                     updateItem(index, "rate", vehicle.RatePerDay ?? 0);
                                                 }
@@ -118,24 +118,23 @@ export default function BOQItemsTable({
                                     </td>
 
                                     <td>
-                                        <select
+                                        <input
+                                            type="number"
+                                            min="0"
+                                            step="1"
                                             value={item.unit}
                                             onChange={(e) =>
                                                 updateItem(index, "unit", e.target.value)
                                             }
-                                        >
-                                            <option>Day</option>
-                                            <option>Hour</option>
-                                            <option>Week</option>
-                                            <option>Month</option>
-                                        </select>
+                                            required
+                                        />
                                     </td>
 
                                     <td>
                                         <input
                                             type="number"
-                                            min="0.01"
-                                            step="0.01"
+                                            min="0"
+                                            step="1"
                                             value={item.quantity}
                                             onChange={(e) =>
                                                 updateItem(index, "quantity", e.target.value)

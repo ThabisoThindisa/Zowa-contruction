@@ -3,7 +3,6 @@ import React from "react";
 import { ContactForm } from "../App.jsx";
 import ArrowIcon from "../components/ArrowIcon.jsx";
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
-import "../../images/closeup-office-wired-telephone.jpg"
 
 export default function ContactPage() {
     return (
