@@ -3,6 +3,7 @@ import React from "react";
 import { ContactForm } from "../App.jsx";
 import ArrowIcon from "../components/ArrowIcon.jsx";
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
+import "../../images/closeup-office-wired-telephone.jpg"
 
 export default function ContactPage() {
     return (
@@ -11,7 +12,7 @@ export default function ContactPage() {
                 eyebrow="LET'S BUILD SOMETHING"
                 title={<>Have a project<br />in mind?</>}
                 description="Tell us what you’re working on. We’ll bring the right people to the table and find a way forward together."
-                image="contact"
+                image="../../images/closeup-office-wired-telephone.jpg"
             />
             <section className="contact-section page-width contact-page-section">
                 <div className="contact-copy">

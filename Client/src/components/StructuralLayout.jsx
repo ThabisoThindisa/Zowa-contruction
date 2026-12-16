@@ -99,6 +99,8 @@ export default function StructuralLayout() {
     "/about": "About us",
     "/services": "What we do",
     "/projects": "Our projects",
+    "/Invoices": "Bill of Quantities",
+    "/Vehicles": "Plant and Machinery hire",
     "/contact": "Contact",
     "/profile": "Profile",
     "/login": "Sign in",

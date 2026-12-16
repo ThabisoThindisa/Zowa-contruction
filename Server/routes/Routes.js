@@ -1,10 +1,17 @@
 
-import express from "express";
-import { GetAllProjects } from "../controllers/projectController.js";
+const express = require("express");
+
+const { getServices } = require("../controllers/serviceController");
+const { GetAllProjects } = require("../controllers/projectController");
+const { GetAllHeavyVehicles } = require("../controllers/vehicleController");
+const { login, register } = require("../controllers/authController");
 
 const router = express.Router();
 
-// Retrieve all projects
-router.get("/", GetAllProjects);
+router.get("/services", getServices);
+router.get("/projects", GetAllProjects);
+router.get("/heavyvehiclerequests", GetAllHeavyVehicles);
+router.post("/auth/register", register);
+router.post("/auth/login", login);
 
-export default router;
+module.exports = router;

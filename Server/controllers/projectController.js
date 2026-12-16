@@ -2,23 +2,28 @@
 const { pool } = require("../config/db");
 
 const GetAllProjects = async (req, res) => {
-  try {
-    const [rows] = await pool.query(
-      "SELECT * FROM Projects ORDER BY ProjectID DESC;");
+    try {
+        const [projects] = await pool.query(
+            "SELECT * FROM projects ORDER BY ProjectID DESC"
+        );
 
-    return res.status(200).json({
-      success: true,
-      data: rows
-    });
+        res.status(200).json({
+            success: true,
+            count: projects.length,
+            data: projects
+        });
 
-  } catch (error) {
-    console.error("GetAllProjects Error:", error);
+    } catch (error) {
+        console.error("Error retrieving projects:", error);
 
-    return res.status(500).json({
-      success: false,
-      message: "Failed to retrieve projects."
-    });
-  }
+        res.status(500).json({
+            success: false,
+            message: "Failed to retrieve projects"
+        });
+    }
 };
 
-module.exports = { GetAllProjects };
+
+module.exports = {
+    GetAllProjects
+};

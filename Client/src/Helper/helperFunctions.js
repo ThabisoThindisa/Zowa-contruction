@@ -5,9 +5,7 @@ export const GetAllEntry = async (urlName) => {
    try {
     const path = urlName.startsWith("/") ? urlName : "/" + urlName;
 
-    const response = await fetch(API_URL + path, {
-      credentials: "include"
-    });
+    const response = await fetch(API_URL + path);
 
     if (!response.ok) {
     const data = await response.json().catch(() => ({}));

@@ -7,6 +7,7 @@ const { connectDB } = require("./config/db");
 const { initializeAuthTable } = require("./controllers/authController");
 
 const app = express();
+const routes = require("./routes/Routes");
 
 // Middleware
 app.use(cors());
@@ -19,6 +20,8 @@ app.get("/", (req, res) => {
         message: "Zowa CivilWorks API is running!"
     });
 });
+
+app.use("/api", routes);
 
 // Start server
 const PORT = process.env.PORT || 5000;
@@ -39,13 +42,5 @@ const startServer = async () => {
         process.exit(1);
     }
 };
-const serviceRoutes = require("./controllers/serviceRoutes");
-const projectRoutes = require("./controllers/projectRoutes");
-const authRoutes = require("./controllers/authRoutes");
-
-//use route from the controller file
-app.use("/api/services", serviceRoutes);
-app.use("/api/projects", projectRoutes);
-app.use("/api/auth", authRoutes);
 
 startServer();
