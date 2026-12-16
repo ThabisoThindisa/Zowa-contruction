@@ -6,7 +6,7 @@ import "../../css/ProjectCostGrid.css";
 const costOptions = [
     {
         id: 1,
-        title: "Create BOQ – Bill of Quantities",
+        title: "Create BOQ (Bill of Quantities)",
         description: "Create a new Bill of Quantities for your construction project.",
         icon: "📋",
         link: "/Invoices"

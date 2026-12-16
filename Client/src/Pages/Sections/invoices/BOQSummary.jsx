@@ -15,8 +15,7 @@ export default function BOQSummary({
             <div className="boq-summary">
 
                 <p>
-                    Subtotal:
-                    <strong>R {subtotal.toFixed(2)}</strong>
+                    <strong> Subtotal: R {subtotal.toFixed(2)}</strong>
                 </p>
 
                 <p>

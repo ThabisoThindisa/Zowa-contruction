@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import "../css/ProjectGrid.css";
 import PageHero from "../components/PageHero.jsx";
 import ProjectImage from "../../images/steel-pipelines-cables-plant.jpg"
-import { GetAllEntry } from "../Helper/helperFunctions.js"
+import { GetAllEntry, formatDateTime } from "../Helper/helperFunctions.js"
 
 export default function ProjectGrid() {
     const navigate = useNavigate();
@@ -166,16 +166,18 @@ export default function ProjectGrid() {
                             <div className="project-card-footer">
 
                                 <div className="project-dates">
-                                    <span>📅 Start: {project.StartDate || "Not set"}</span>
-                                    <span>📅 End: {project.EndDate || "Not set"}</span>
+                                    <span>👷 Project type: {project.ProjectName || "Not set"}</span>
+                                    <span>📍 Project location: {project.Location || "Not set"}</span>
+                                    <span>📅 Start: {formatDateTime(project.StartDate) || "Not set"}</span>
+                                    <span>📅 End: {formatDateTime(project.EndDate) || "Not set"}</span>
                                 </div>
 
                                 <button
                                     onClick={() =>
-                                        navigate(`/BOQ/Create/${project.ProjectID}`)
+                                        navigate("/contact")
                                     }
                                 >
-                                    View Project →
+                                    Contact us →
                                 </button>
 
                             </div>

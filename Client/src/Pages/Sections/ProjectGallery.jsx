@@ -1,13 +1,9 @@
-import React, { useState, useEffect } from "react";
-import ArrowIcon from "../../components/ArrowIcon.jsx";
+import { useState, useEffect } from "react";
 import { GetAllEntry } from "../../Helper/helperFunctions.js"
 
 export default function ProjectGallery({ compact = false }) {
 
     const [activeFilter, setActiveFilter] = useState("All projects");
-    const [projects, setProjects] = useState([]);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
 
     // Project categories
     const filters = [
@@ -16,28 +12,7 @@ export default function ProjectGallery({ compact = false }) {
         "Water Infrastructure"
     ];
 
-    // Get projects from the database
-    useEffect(() => {
-        const fetchProjects = async () => {
-            try {
-                setLoading(true);
-                setError("");
 
-                const data = await GetAllEntry("projects");
-
-                setProjects(data);
-
-            } catch (error) {
-                console.error("Error fetching projects:", error);
-                setError(error.message);
-
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchProjects();
-    }, []);
 
     // Filter projects by category
     const visibleProjects = projects.filter((project) => {

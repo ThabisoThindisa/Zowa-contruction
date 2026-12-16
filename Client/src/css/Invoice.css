@@ -186,12 +186,23 @@ border-radius: 8px;
     margin-left: auto;
 }
 
-.boq-summary p {
+.boq-summary {
+    width: 100%;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 0;
+    padding-left: 0;
+}
+
+.boq-summary p {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
     align-items: center;
     gap: 15px;
     padding: 8px 0;
+    margin-left: 0;
 }
 
 .boq-summary input {
@@ -199,11 +210,14 @@ border-radius: 8px;
 }
 
 .boq-summary h3 {
+    width: 100%;
+    box-sizing: border-box;
     background: #edf4ef;
     padding: 15px;
     border: none;
     display: flex;
     justify-content: space-between;
+    align-items: center;
 }
 
 .boq-section textarea {

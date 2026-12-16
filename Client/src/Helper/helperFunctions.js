@@ -1,6 +1,7 @@
-
+//My api port
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
 
+//---------Take the api ------------
 export const GetAllEntry = async (urlName) => {
    try {
     const path = urlName.startsWith("/") ? urlName : "/" + urlName;
@@ -34,4 +35,25 @@ export const addEntryRequest = async (myEntry,urlName) => {
         throw new Error(data.message || 'Unable to add request.');
     }
     return data;
+};
+
+//---handle the time and date format
+export const formatDateTime = (dateValue) => {
+    if (!dateValue) return "";
+
+    const date = new Date(dateValue);
+
+    if (isNaN(date.getTime())) {
+        return "Invalid date";
+    }
+
+    return date.toLocaleString("en-ZA", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+        timeZone: "Africa/Johannesburg"
+    });
 };
