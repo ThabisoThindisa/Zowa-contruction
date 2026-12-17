@@ -13,27 +13,20 @@ const costOptions = [
     },
     {
         id: 2,
-        title: "Cost Calculator",
-        description: "Calculate material quantities, labour costs and project expenses.",
-        icon: "🧮",
-        link: "/boq/calculator"
-    },
-    {
-        id: 3,
         title: "My BOQ – Bill of Quantities",
         description: "View, manage and update your saved Bills of Quantities.",
         icon: "📁",
         link: "/boq/my-boqs"
     },
     {
-        id: 4,
+        id: 3,
         title: "Plant hire",
         description: "We offer access to a range of heavy machinery and construction equipment to support excavation, earthworks, road construction, material handling and site preparation.",
-        icon: "🚛",
+        icon: "🚚",
         link: "/Vehicles"
     },
     {
-        id: 5,
+        id: 4,
         title: "Request BOQ",
         description: "Submit your project details and request a professional cost estimate.",
         icon: "📄",

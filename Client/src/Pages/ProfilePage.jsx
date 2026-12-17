@@ -2,15 +2,16 @@ import React from "react";
 import { Link } from "react-router-dom";
 import ArrowIcon from "../components/ArrowIcon.jsx";
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
+import ProfileImage from "../../images/Header images/landscape-puddle-water-grassy-field-with-dried-brown-trees-side.jpg"
 
 export default function ProfilePage() {
   return (
     <>
       <PageHero
-        eyebrow="YOUR SPACE"
+        eyebrow="My Profile"
         title={<>A good place<br />to start.</>}
-        description="Welcome to the Zowa profile page. This page is a static introduction to our team and how we work."
-        image="about"
+        description="Welcome to the Zowa profile page. View and manage your account information and activities."
+        image={ProfileImage}
       />
       <section className="profile-section page-width">
         <div>
@@ -20,7 +21,7 @@ export default function ProfilePage() {
         <div className="profile-card">
           <span className="profile-avatar" aria-hidden="true">Z</span>
           <div>
-            <h3>Welcome to Zowa</h3>
+            <h3>Welcome to </h3>
             <p>This profile page is a static overview. Get in touch with our team to learn more about our work.</p>
             <Link className="text-link" to="/contact">Contact our team <ArrowIcon /></Link>
           </div>

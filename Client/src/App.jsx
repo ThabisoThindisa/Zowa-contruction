@@ -108,7 +108,6 @@ export function HomePage() {
         </div>
       </section>
 
-      <Callout />
     </>
   );
 }
@@ -217,15 +216,6 @@ export function Callout() {
 
       <div className="page-width callout-content">
 
-        <div>
-          <Eyebrow light>LET'S BUILD SOMETHING</Eyebrow>
-
-          <h2>Have a project in mind?</h2>
-
-          <p>
-            Let's talk about what we can make possible together.
-          </p>
-        </div>
 
         <Link
           className="button button--accent"

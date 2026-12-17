@@ -2,18 +2,20 @@
 import React from "react";
 import { Callout } from "../App.jsx";
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
-import Stats from '../components/Stats.jsx';
-import HeaderImage from "../../images/dump-truck-pit-mine.jpg"
+import HeaderImage from "../../images/Header images/dump-truck-pit-mine.jpg";
+import { Link, useNavigate } from "react-router-dom";
+import "../css/about.css";
 
 export default function AboutPage() {
+    const navigate = useNavigate();
     return (
         <>
             <PageHero
-                eyebrow="A GOOD NAME IS BUILT"
+                eyebrow="About us"
                 title={<>Built on trust.<br />Built together.</>}
                 description="We are Zowa Civil & Infrastructure: a South African team 
                 creating lasting value through considered civil engineering and construction."
-                image="../../images/dump-truck-pit-mine.jpg"
+                image={HeaderImage}
             />
             <section className="inner-content page-width about-story">
                 <div className="inner-section-heading">
@@ -48,22 +50,54 @@ export default function AboutPage() {
             <section className="values-section">
                 <div className="page-width">
                     <div className="section-topline">
-                        <div><Eyebrow>Our Mission and Vision.</Eyebrow><h2>Our Core Services<br /><span>And Our Vision</span></h2></div>
+                        <div><Eyebrow>Our Mission and Vision.</Eyebrow><h2>Our core services<br /><span>And our vision</span></h2></div>
                         <p className="section-intro">To provide dependable civil construction and maintenance services through quality workmanship, effective project management and cost-conscious solutions.</p>
                     </div>
-                    <div className="values-grid">
-                        <article><span>1. Road Construction and Maintenance</span><h3>Road construction, rehabilitation, repairs and ongoing maintenance to improve road safety and accessibility.</h3><p>We take pride in the details and stay accountable for the quality of our work.</p></article>
-                        <article><span>2. Stormwater Management and Drainage</span><h3>Drainage systems, stormwater channels, culverts and water-management infrastructure.</h3><p>Strong outcomes come from listening, communicating and respecting every partner.</p></article>
-                        <article><span>3. Civil Construction</span><h3>Think long term</h3><p>Construction and infrastructure development projects delivered with attention to quality and project requirements</p></article>
-                        <article><span>4. Bill of Quantities (BOQ) and Cost Estimation</span><h3>Project costing, quantity calculations, material estimates and budgeting support.</h3><p>Project costing, quantity calculations, material estimates and budgeting support.</p></article>
-                        <article><span>5. Heavy Machinery and Equipment Requests</span><h3>Supporting heavy machinery and equipment requirements for construction and infrastructure projects</h3><p>We build with the next generation in mind, creating value that lasts.</p></article>
+
+                    <div className="Aboutinfo-section">
+                        <div className="Aboutinfo-card">
+                            <div className="info-icon">🏢</div>
+                            <h3>1. Road Construction and Maintenance</h3>
+                            <p>
+                                Road construction, rehabilitation, repairs and ongoing maintenance to improve road safety and accessibility.
+                                We take pride in the details and stay accountable for the quality of our work.
+                            </p>
+                        </div>
+
+                        <div className="Aboutinfo-card">
+                            <div className="Aboutinfo-icon">🚰</div>
+                            <h3>2. Stormwater Management and Drainage</h3>
+                            <p>
+                                Drainage systems, stormwater channels, culverts and water-management
+                                infrastructure.Strong outcomes come from listening, communicating
+                                and respecting every partner.
+                            </p>
+
+                        </div>
+
+                        <div className="Aboutinfo-card">
+                            <div className="info-icon">👷🏽‍♂️</div>
+                            <h3>3. Civil Construction</h3>
+                            <p>
+                                Think long term Construction and infrastructure development
+                                projects delivered with attention to quality and project
+                                requirements.
+                            </p>
+                        </div>
+
+                        <div className="Aboutinfo-card">
+                            <div className="info-icon">🪙</div>
+                            <h3>4. Bill of Quantities (BOQ) and Cost Estimation</h3>
+                            <p>
+                                Project costing, quantity calculations, material estimates
+                                and budgeting support. Project costing, quantity calculations,
+                                material estimates and budgeting support.
+                            </p>
+
+                        </div>
                     </div>
                 </div>
             </section>
-            <section className="page-width about-stats">
-                <Stats />
-            </section>
-            <Callout />
         </>
     );
 }

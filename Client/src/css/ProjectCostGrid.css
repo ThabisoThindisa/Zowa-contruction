@@ -1,7 +1,9 @@
 
 .project-cost-section {
-    padding: 70px 0;
-    width: 80%;
+    padding: 0px 0;
+    width: 100%;
+    transform: translateY(-7cm);
+    margin-top: -1cm;
 }
 
 .project-cost-header {
@@ -33,7 +35,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
     margin-left: 1cm;
-    margin-right: 1cm;
+    margin-right: 5cm;
 }
 
 .project-cost-card {

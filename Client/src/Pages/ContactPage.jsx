@@ -3,15 +3,16 @@ import React from "react";
 import { ContactForm } from "../App.jsx";
 import ArrowIcon from "../components/ArrowIcon.jsx";
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
+import COntactImage from "../../images/Header images/closeup-office-wired-telephone.jpg"
 
 export default function ContactPage() {
     return (
         <>
             <PageHero
-                eyebrow="LET'S BUILD SOMETHING"
+                eyebrow="Contact us"
                 title={<>Have a project<br />in mind?</>}
                 description="Tell us what you’re working on. We’ll bring the right people to the table and find a way forward together."
-                image="../../images/closeup-office-wired-telephone.jpg"
+                image={COntactImage}
             />
             <section className="contact-section page-width contact-page-section">
                 <div className="contact-copy">

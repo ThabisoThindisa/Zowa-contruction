@@ -11,6 +11,8 @@ const navigation = [
   { label: "Profile", href: "/profile" },
 ];
 
+
+
 function Brand({ footer = false }) {
   return (
     <Link className={footer ? "brand brand--footer" : "brand"} to="/" aria-label="Zowa Civil & Infrastructure home">
@@ -28,7 +30,7 @@ function Brand({ footer = false }) {
   );
 }
 
-function SiteHeader({ activePath }) {
+function SiteHeader({ activePath, isAuthenticated, onSignOut }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   function closeMenu() {
@@ -60,13 +62,25 @@ function SiteHeader({ activePath }) {
           </Link>
         ))}
         <div className="mobile-auth-links">
-          <Link to="/login" onClick={closeMenu}>Sign in</Link>
-          <Link to="/register" onClick={closeMenu}>Create account</Link>
+          {isAuthenticated ? (
+            <Link to="/" onClick={() => { closeMenu(); onSignOut(); }}>Sign out</Link>
+          ) : (
+            <>
+              <Link to="/login" onClick={closeMenu}>Sign in</Link>
+              <Link to="/register" onClick={closeMenu}>Create account</Link>
+            </>
+          )}
         </div>
       </nav>
       <div className="header-actions">
-        <Link className="header-login" to="/login">Sign in</Link>
-        <Link className="header-cta" to="/register">Create account <ArrowIcon diagonal /></Link>
+        {isAuthenticated ? (
+          <Link className="header-login" to="/" onClick={onSignOut}>Sign out</Link>
+        ) : (
+          <>
+            <Link className="header-login" to="/login">Sign in</Link>
+            <Link className="header-cta" to="/register">Create account <ArrowIcon diagonal /></Link>
+          </>
+        )}
       </div>
     </header>
   );
@@ -95,6 +109,9 @@ function SiteFooter() {
 
 export default function StructuralLayout() {
   const { pathname } = useLocation();
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    () => Boolean(window.localStorage.getItem("zowa-token"))
+  );
   const pageTitles = {
     "/welcome": "Home",
     "/about": "About us",
@@ -113,11 +130,34 @@ export default function StructuralLayout() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  useEffect(() => {
+    function syncAuthentication() {
+      setIsAuthenticated(Boolean(window.localStorage.getItem("zowa-token")));
+    }
+
+    window.addEventListener("storage", syncAuthentication);
+    window.addEventListener("zowa-auth-change", syncAuthentication);
+    return () => {
+      window.removeEventListener("storage", syncAuthentication);
+      window.removeEventListener("zowa-auth-change", syncAuthentication);
+    };
+  }, []);
+
+  function handleSignOut() {
+    window.localStorage.removeItem("zowa-token");
+    window.localStorage.removeItem("zowa-user");
+    setIsAuthenticated(false);
+  }
+
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div id="top" />
-      <SiteHeader activePath={pathname === "/" ? null : pathname} />
+      <SiteHeader
+        activePath={pathname === "/" ? null : pathname}
+        isAuthenticated={isAuthenticated}
+        onSignOut={handleSignOut}
+      />
       <main id="main-content"><Outlet /></main>
       <SiteFooter />
     </>

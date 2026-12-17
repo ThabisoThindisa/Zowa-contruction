@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import "../css/Invoice.css";
 
 import PageHero from "../components/PageHero.jsx";
-import BOQImage from "../../images/asian-woman-working-through-paperwork.jpg";
+import BOQImage from "../../images/Header images/asian-woman-working-through-paperwork.jpg";
 
 // Import BOQ sections
 import InvoiceForm from "./Sections/invoices/InvoiceForm.jsx";

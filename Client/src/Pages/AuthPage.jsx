@@ -34,6 +34,7 @@ export default function AuthPage({ mode }) {
 
       window.localStorage.setItem("zowa-token", result.token);
       window.localStorage.setItem("zowa-user", JSON.stringify(result.user));
+      window.dispatchEvent(new Event("zowa-auth-change"));
       navigate("/profile");
     } catch {
       setError("We couldn't connect to the server. Please try again in a moment.");

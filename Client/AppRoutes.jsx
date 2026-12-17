@@ -29,7 +29,7 @@ function AppRoutes() {
                     <Route path="/Invoices" element={<InvoicePage />} />
                     <Route path="/login" element={<AuthPage mode="login" />} />
                     <Route path="/register" element={<AuthPage mode="register" />} />
-                    <Route path="*" element={<Navigate to="/" replace />} />
+                    <Route path="*" element={<Navigate to="/welcome" replace />} />
                 </Route>
             </Routes>
         </BrowserRouter>

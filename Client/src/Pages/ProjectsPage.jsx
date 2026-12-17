@@ -2,14 +2,13 @@ import React from "react";
 import { Callout } from "../App.jsx";
 import ProjectGallery from './Sections/ProjectGallery.jsx';
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
-import Stats from '../components/Stats.jsx';
-import ProjectImage from "../../images/steel-pipelines-cables-plant.jpg"
+import ProjectImage from "../../images/Header images/steel-pipelines-cables-plant.jpg"
 
 export default function ProjectsPage() {
     return (
         <>
             <PageHero
-                eyebrow="SELECTED WORK"
+                eyebrow="Our Projects"
                 title={<>Good plans.<br />Grounded results.</>}
                 description="A selection of the places and infrastructure our teams are proud to help bring to life."
                 image={ProjectImage}
