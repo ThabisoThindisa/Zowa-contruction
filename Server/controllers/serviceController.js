@@ -2,12 +2,10 @@
 const { pool } = require("../config/db");
 
 const getServices = async (req, res) => {
+
+    const Service_sql ="SELECT * FROM Services";
     try {
-        const [rows] = await pool.query(`
-            SELECT *
-            FROM Services
-            WHERE IsActive = 1
-        `);
+        const [rows] = await pool.query(Service_sql);
 
         res.status(200).json(rows);
 

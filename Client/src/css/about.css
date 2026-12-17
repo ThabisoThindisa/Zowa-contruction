@@ -15,6 +15,22 @@
     border-bottom: 4px solid #ed8b00;
     transition: 0.3s ease;
 }
+.service-category {
+    display: inline-block;
+    padding: 6px 14px;
+    margin-top: 12px;
+
+    background-color: #e8f3ff;
+    color: #1674b8;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    border-radius: 20px;
+    border: 1px solid #c9e2f7;
+}
 
 .Aboutinfo-card:hover {
     transform: translateY(-7px);

@@ -5,7 +5,7 @@ import "../css/ProjectGrid.css";
 import PageHero from "../components/PageHero.jsx";
 import ProjectImage from "../../images/steel-pipelines-cables-plant.jpg"
 import { GetAllEntry, formatDateTime } from "../Helper/helperFunctions.js"
-import "../../../Server/images/ProjectImages/workers-placing-new-coating-asphalt-road.jpg"
+import HeaderImage from "../../images/Header images/autumn-scenery-with-river.jpg"
 
 export default function ProjectGrid() {
     const navigate = useNavigate();
@@ -72,7 +72,7 @@ export default function ProjectGrid() {
                 description="ZOWA CIVIL & INFRASTRUCTURE's completed, ongoing and
                 upcoming construction and infrastructure projects. It provides detailed 
                 information about each project, including its description, location, scope of work, budget, duration, progress updates, machinery used and project gallery."
-                image={ProjectImage}
+                image={HeaderImage}
             />
             <section className="project-selection">
 

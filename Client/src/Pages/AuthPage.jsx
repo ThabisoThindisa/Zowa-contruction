@@ -44,7 +44,7 @@ export default function AuthPage({ mode }) {
   }
 
   return (
-    <section className="auth-page">
+    <section className="auth-page" >
       <div className="auth-image" aria-hidden="true">
         <div className="auth-image-copy">
           <span>BUILT ON TRUST. BUILT TO LAST.</span>

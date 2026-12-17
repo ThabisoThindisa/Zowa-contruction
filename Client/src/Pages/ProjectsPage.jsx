@@ -1,8 +1,7 @@
 import React from "react";
 import { Callout } from "../App.jsx";
-import ProjectGallery from './Sections/ProjectGallery.jsx';
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
-import ProjectImage from "../../images/Header images/steel-pipelines-cables-plant.jpg"
+import ProjectImage from "../../images/Header images/autumn-scenery-with-river.jpg"
 
 export default function ProjectsPage() {
     return (
@@ -18,7 +17,7 @@ export default function ProjectsPage() {
                     <div><Eyebrow>OUR PROJECTS</Eyebrow><h2>Made real.<br /><span>Made to last.</span></h2></div>
                     <p className="section-intro">From essential infrastructure to places where people live and work, every project reflects our commitment to doing the job right.</p>
                 </div>
-                <ProjectGallery />
+
                 <p className="projects-disclaimer">Project examples shown for illustrative purposes.</p>
             </section>
             <Callout />

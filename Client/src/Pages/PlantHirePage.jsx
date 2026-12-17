@@ -1,10 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import ArrowIcon from "../components/ArrowIcon.jsx";
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
-import Bull from "../../images/Plant/Bulldozer.png"
-
-
+import HireImage from "../../images/Header images/close-up-seeder-attached-tractor-field.jpg"
 import "../css/ProjectCostGrid.css"
 
 const costOptions = [
@@ -61,11 +58,10 @@ export default function PlantHirePage() {
                 eyebrow="PLANT AND MACHINERY HIRE"
                 title={<>Reliable Plant Hire Solutions <br />for Every Project.</>}
                 description="Reliable Plant Hire Solutions for Every Project."
-                image="contact"
+                image={HireImage}
             />
 
-
-            <section className="project-cost-section" style={{ marginLeft: "2cm" }}>
+            <section className="project-cost-section" style={{ marginLeft: "2cm", marginTop: "10cm" }}>
                 <div className="project-cost-header">
                     <span className="section-eyebrow">PLANT AND MACHINERY HIRE</span>
                     <h2>The Right Equipment for Your Project</h2>

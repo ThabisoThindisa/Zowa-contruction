@@ -5,7 +5,7 @@ import ArrowIcon from "./ArrowIcon.jsx";
 const navigation = [
   { label: "Home", href: "/welcome" },
   { label: "About us", href: "/about" },
-  { label: "Our Services", href: "/services" },
+  { label: "BOQ & Cost Estimation", href: "/Project_Cost" },
   { label: "Our projects", href: "/projects" },
   { label: "Contact", href: "/contact" },
   { label: "Profile", href: "/profile" },

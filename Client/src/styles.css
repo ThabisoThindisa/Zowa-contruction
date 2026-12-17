@@ -2157,7 +2157,7 @@ textarea:focus-visible {
   color: white;
   background:
     linear-gradient(0deg, rgba(20, 29, 24, 0.85), rgba(20, 29, 24, 0.05) 75%),
-    url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85") center / cover;
+    url("../images/Header images/beautiful-view-construction-site-city-sunset.jpg") center / cover;
 }
 
 .auth-image-copy {

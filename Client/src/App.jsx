@@ -44,7 +44,7 @@ export function HomePage() {
 
               <Link
                 className="text-link text-link--light"
-                to="/services"
+                to="/Project Cost Estimation"
               >
                 Explore our services <ArrowIcon />
               </Link>

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 15, 2026 at 12:32 PM
+-- Generation Time: Dec 17, 2026 at 05:10 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.1.25
 
@@ -40,7 +40,7 @@ CREATE TABLE `auth_users` (
 --
 
 INSERT INTO `auth_users` (`id`, `name`, `email`, `password_hash`, `created_at`) VALUES
-(1, 'Thabiso thindisa', 'thabiso@zowa.co.za', '$2b$12$YZBI9ybJ4LCE5EHM5rdgw.nCn.7Qk3otdQ6rK4SxzyeOM2k22j/Vq', '2026-12-09 13:29:09');
+(1, 'Admin', 'admin@zowa.co.za', '$2b$12$i0nIdz/Jy.mi1IWZAevVse934iHB91t1cPiNwAWAbSt2eh7P7CFuW', '2026-12-17 16:09:45');
 
 -- --------------------------------------------------------
 
@@ -50,12 +50,29 @@ INSERT INTO `auth_users` (`id`, `name`, `email`, `password_hash`, `created_at`) 
 
 CREATE TABLE `boqitems` (
   `BOQItemID` int(11) NOT NULL,
-  `ProjectID` int(11) NOT NULL,
+  `BOQID` int(11) NOT NULL,
   `ItemDescription` varchar(255) NOT NULL,
   `Unit` varchar(50) DEFAULT NULL,
   `Quantity` decimal(18,2) NOT NULL,
   `UnitPrice` decimal(18,2) NOT NULL,
   `TotalPrice` decimal(37,2) GENERATED ALWAYS AS (`Quantity` * `UnitPrice`) STORED
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `boqs`
+--
+
+CREATE TABLE `boqs` (
+  `BOQID` int(11) NOT NULL,
+  `ProjectID` int(11) NOT NULL,
+  `CreatedBy` int(11) DEFAULT NULL,
+  `BOQTitle` varchar(200) NOT NULL,
+  `BOQDescription` text DEFAULT NULL,
+  `BOQStatus` varchar(50) DEFAULT 'Draft',
+  `CreatedAt` datetime DEFAULT current_timestamp(),
+  `UpdatedAt` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -67,12 +84,13 @@ CREATE TABLE `boqitems` (
 CREATE TABLE `heavyvehiclerequests` (
   `VehicleRequestID` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
+  `VehicleID` int(11) DEFAULT NULL,
   `ProjectID` int(11) DEFAULT NULL,
   `VehicleType` varchar(150) NOT NULL,
-  `MachineryDescription` longtext DEFAULT NULL,
-  `Quantity` int(11) DEFAULT 1,
+  `MachineryDescription` text DEFAULT NULL,
+  `Quantity` int(11) NOT NULL DEFAULT 1,
   `RatePerDay` decimal(10,2) NOT NULL DEFAULT 0.00,
-  `RequestPurpose` longtext DEFAULT NULL,
+  `RequestPurpose` text DEFAULT NULL,
   `WorkLocation` varchar(255) DEFAULT NULL,
   `RequiredStartDate` date DEFAULT NULL,
   `RequiredEndDate` date DEFAULT NULL,
@@ -90,7 +108,7 @@ CREATE TABLE `maintenancecosts` (
   `MaintenanceCostID` int(11) NOT NULL,
   `ProjectID` int(11) NOT NULL,
   `MaintenanceType` varchar(150) NOT NULL,
-  `Description` longtext DEFAULT NULL,
+  `Description` text DEFAULT NULL,
   `LabourCost` decimal(18,2) DEFAULT 0.00,
   `MaterialCost` decimal(18,2) DEFAULT 0.00,
   `EquipmentCost` decimal(18,2) DEFAULT 0.00,
@@ -125,30 +143,15 @@ CREATE TABLE `projects` (
   `ProjectID` int(11) NOT NULL,
   `user_id` int(11) DEFAULT NULL,
   `ProjectName` varchar(200) NOT NULL,
-  `ProjectDescription` longtext DEFAULT NULL,
+  `ProjectDescription` text DEFAULT NULL,
   `Location` varchar(255) DEFAULT NULL,
   `StartDate` date DEFAULT NULL,
   `EndDate` date DEFAULT NULL,
   `ProjectStatus` varchar(50) DEFAULT 'Pending',
   `Budget` decimal(18,2) DEFAULT NULL,
-  `CreatedAt` datetime DEFAULT current_timestamp(),
-  `Category` varchar(100) NOT NULL DEFAULT 'Road Construction & Maintenance'
+  `Category` varchar(100) NOT NULL,
+  `CreatedAt` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `projects`
---
-
-INSERT INTO `projects` (`ProjectID`, `user_id`, `ProjectName`, `ProjectDescription`, `Location`, `StartDate`, `EndDate`, `ProjectStatus`, `Budget`, `CreatedAt`, `Category`) VALUES
-(1, NULL, 'Rural Road Construction', 'Construction of rural access roads and gravel road improvements.', 'Mookgophong, Limpopo', '2026-01-15', '2026-06-30', 'Completed', 2500000.00, '2026-12-09 10:45:19', 'Road Construction & Maintenance'),
-(2, NULL, 'Road Rehabilitation', 'Repairing damaged roads, potholes and resurfacing.', 'Polokwane, Limpopo', '2026-03-01', '2026-09-30', 'In Progress', 3800000.00, '2026-12-09 10:45:19', 'Road Construction & Maintenance'),
-(3, NULL, 'Municipal Road Maintenance', 'Grading and maintenance of municipal roads.', 'Mokopane, Limpopo', '2026-04-01', '2026-12-15', 'Pending', 1800000.00, '2026-12-09 10:45:19', 'Road Construction & Maintenance'),
-(4, NULL, 'Stormwater Drainage Installation', 'Installation of stormwater pipes and drainage channels.', 'Polokwane, Limpopo', '2026-02-01', '2026-07-30', 'Completed', 1600000.00, '2026-12-09 10:45:19', 'Stormwater Management'),
-(5, NULL, 'Flood Control Infrastructure', 'Construction of stormwater structures to prevent flooding.', 'Mokopane, Limpopo', '2026-04-15', '2026-11-30', 'In Progress', 3200000.00, '2026-12-09 10:45:19', 'Stormwater Management'),
-(6, NULL, 'Stormwater Channel Rehabilitation', 'Repair and rehabilitation of existing drainage channels.', 'Mookgophong, Limpopo', '2026-06-01', '2026-10-30', 'Pending', 950000.00, '2026-12-09 10:45:19', 'Stormwater Management'),
-(7, NULL, 'Water Pipeline Installation', 'Installation of water distribution pipelines.', 'Mokopane, Limpopo', '2026-01-10', '2026-08-30', 'Completed', 2900000.00, '2026-12-09 10:45:19', 'Water Infrastructure'),
-(8, NULL, 'Water Reservoir Construction', 'Construction of a reinforced concrete water reservoir.', 'Polokwane, Limpopo', '2026-03-15', '2027-01-30', 'In Progress', 6500000.00, '2026-12-09 10:45:19', 'Water Infrastructure'),
-(9, NULL, 'Water Reticulation Project', 'Extension of water infrastructure to residential communities.', 'Bela-Bela, Limpopo', '2026-05-01', '2026-12-30', 'Pending', 3700000.00, '2026-12-09 10:45:19', 'Water Infrastructure');
 
 -- --------------------------------------------------------
 
@@ -174,7 +177,7 @@ CREATE TABLE `servicerequests` (
   `service_id` int(11) NOT NULL,
   `ProjectID` int(11) DEFAULT NULL,
   `RequestTitle` varchar(200) DEFAULT NULL,
-  `RequestDescription` longtext DEFAULT NULL,
+  `RequestDescription` text DEFAULT NULL,
   `RequestLocation` varchar(255) DEFAULT NULL,
   `RequestDate` datetime DEFAULT current_timestamp(),
   `RequestStatus` varchar(50) DEFAULT 'Pending'
@@ -189,13 +192,25 @@ CREATE TABLE `servicerequests` (
 CREATE TABLE `services` (
   `service_id` int(11) NOT NULL,
   `service_name` varchar(150) NOT NULL,
-  `service_description` varchar(500) DEFAULT NULL,
+  `service_icon` varchar(20) DEFAULT NULL,
+  `service_description` text DEFAULT NULL,
   `service_category` varchar(100) DEFAULT NULL,
-  `service_image_url` varchar(255) DEFAULT NULL,
+  `service_image_url` varchar(500) DEFAULT NULL,
   `service_status` varchar(20) DEFAULT 'Active',
-  `service_created_at` datetime(6) DEFAULT current_timestamp(6),
-  `service_updated_at` datetime(6) DEFAULT current_timestamp(6) ON UPDATE current_timestamp(6)
-) ;
+  `service_created_at` datetime DEFAULT current_timestamp(),
+  `service_updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `services`
+--
+
+INSERT INTO `services` (`service_id`, `service_name`, `service_icon`, `service_description`, `service_category`, `service_image_url`, `service_status`, `service_created_at`, `service_updated_at`) VALUES
+(1, 'Road Construction', '👷🏽‍♂️', 'Construction of new roads, road rehabilitation and road improvements.', 'Civil Engineering', '/images/road-construction.jpg', 'Active', '2026-12-17 16:31:42', '2026-12-17 17:38:51'),
+(2, 'Road Maintenance', '🛣️', 'Road repairs, grading, resurfacing and maintenance.', 'Civil Engineering', '/images/road-maintenance.jpg', 'Active', '2026-12-17 16:31:42', '2026-12-17 17:39:18'),
+(3, 'Stormwater Management', '🚰', 'Stormwater drainage systems, flood control and water-flow management.', 'Infrastructure', '/images/stormwater.jpg', 'Active', '2026-12-17 16:31:42', '2026-12-17 17:39:40'),
+(4, 'Water Infrastructure', '💧', 'Construction and maintenance of water pipelines and reservoirs.', 'Infrastructure', '/images/water-infrastructure.jpg', 'Active', '2026-12-17 16:31:42', '2026-12-17 17:40:03'),
+(5, 'Plant and Machinery Hire', '🚚', 'Hiring of heavy construction machinery and equipment.', 'Plant Hire', '/images/plant-hire.jpg', 'Active', '2026-12-17 16:31:42', '2026-12-17 17:40:18');
 
 -- --------------------------------------------------------
 
@@ -210,11 +225,30 @@ CREATE TABLE `users` (
   `u_email` varchar(150) NOT NULL,
   `u_phone` varchar(20) DEFAULT NULL,
   `u_password_hash` varchar(255) NOT NULL,
-  `u_role` varchar(20) DEFAULT 'customer',
+  `u_role` varchar(30) DEFAULT 'customer',
   `u_account_status` varchar(20) DEFAULT 'active',
-  `u_created_at` datetime(6) DEFAULT current_timestamp(6),
-  `u_updated_at` datetime(6) DEFAULT current_timestamp(6)
-) ;
+  `u_created_at` datetime DEFAULT current_timestamp(),
+  `u_updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `vehicles`
+--
+
+CREATE TABLE `vehicles` (
+  `VehicleID` int(11) NOT NULL,
+  `VehicleName` varchar(150) NOT NULL,
+  `VehicleType` varchar(100) NOT NULL,
+  `VehicleDescription` text DEFAULT NULL,
+  `VehicleImage` varchar(500) DEFAULT NULL,
+  `RatePerDay` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `VehicleQuantity` int(11) NOT NULL DEFAULT 1,
+  `AvailabilityStatus` varchar(50) DEFAULT 'Available',
+  `CreatedAt` datetime DEFAULT current_timestamp(),
+  `UpdatedAt` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Indexes for dumped tables
@@ -232,53 +266,63 @@ ALTER TABLE `auth_users`
 --
 ALTER TABLE `boqitems`
   ADD PRIMARY KEY (`BOQItemID`),
-  ADD KEY `idx_boqitems_project_id` (`ProjectID`);
+  ADD KEY `idx_boqitems_boq` (`BOQID`);
+
+--
+-- Indexes for table `boqs`
+--
+ALTER TABLE `boqs`
+  ADD PRIMARY KEY (`BOQID`),
+  ADD KEY `fk_boq_user` (`CreatedBy`),
+  ADD KEY `idx_boq_project` (`ProjectID`);
 
 --
 -- Indexes for table `heavyvehiclerequests`
 --
 ALTER TABLE `heavyvehiclerequests`
   ADD PRIMARY KEY (`VehicleRequestID`),
-  ADD KEY `idx_heavy_vehicle_user_id` (`user_id`),
-  ADD KEY `idx_heavy_vehicle_project_id` (`ProjectID`);
+  ADD KEY `idx_vehicle_requests_user` (`user_id`),
+  ADD KEY `idx_vehicle_requests_vehicle` (`VehicleID`),
+  ADD KEY `idx_vehicle_requests_project` (`ProjectID`);
 
 --
 -- Indexes for table `maintenancecosts`
 --
 ALTER TABLE `maintenancecosts`
   ADD PRIMARY KEY (`MaintenanceCostID`),
-  ADD KEY `idx_maintenance_project_id` (`ProjectID`);
+  ADD KEY `idx_maintenance_project` (`ProjectID`);
 
 --
 -- Indexes for table `projectimages`
 --
 ALTER TABLE `projectimages`
   ADD PRIMARY KEY (`ImageID`),
-  ADD KEY `idx_project_images_project_id` (`ProjectID`);
+  ADD KEY `idx_project_images` (`ProjectID`);
 
 --
 -- Indexes for table `projects`
 --
 ALTER TABLE `projects`
   ADD PRIMARY KEY (`ProjectID`),
-  ADD KEY `idx_projects_user_id` (`user_id`);
+  ADD KEY `idx_projects_user` (`user_id`),
+  ADD KEY `idx_projects_category` (`Category`);
 
 --
 -- Indexes for table `projectservices`
 --
 ALTER TABLE `projectservices`
   ADD PRIMARY KEY (`ProjectServiceID`),
-  ADD KEY `idx_project_services_project_id` (`ProjectID`),
-  ADD KEY `idx_project_services_service_id` (`service_id`);
+  ADD UNIQUE KEY `uq_project_service` (`ProjectID`,`service_id`),
+  ADD KEY `fk_project_services_service` (`service_id`);
 
 --
 -- Indexes for table `servicerequests`
 --
 ALTER TABLE `servicerequests`
   ADD PRIMARY KEY (`RequestID`),
-  ADD KEY `idx_service_requests_user_id` (`user_id`),
-  ADD KEY `idx_service_requests_service_id` (`service_id`),
-  ADD KEY `idx_service_requests_project_id` (`ProjectID`);
+  ADD KEY `idx_service_requests_user` (`user_id`),
+  ADD KEY `idx_service_requests_service` (`service_id`),
+  ADD KEY `idx_service_requests_project` (`ProjectID`);
 
 --
 -- Indexes for table `services`
@@ -291,7 +335,14 @@ ALTER TABLE `services`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`user_id`),
-  ADD UNIQUE KEY `uq_users_email` (`u_email`);
+  ADD UNIQUE KEY `u_email` (`u_email`);
+
+--
+-- Indexes for table `vehicles`
+--
+ALTER TABLE `vehicles`
+  ADD PRIMARY KEY (`VehicleID`),
+  ADD KEY `idx_vehicle_status` (`AvailabilityStatus`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -310,10 +361,16 @@ ALTER TABLE `boqitems`
   MODIFY `BOQItemID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `boqs`
+--
+ALTER TABLE `boqs`
+  MODIFY `BOQID` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `heavyvehiclerequests`
 --
 ALTER TABLE `heavyvehiclerequests`
-  MODIFY `VehicleRequestID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `VehicleRequestID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `maintenancecosts`
@@ -331,7 +388,7 @@ ALTER TABLE `projectimages`
 -- AUTO_INCREMENT for table `projects`
 --
 ALTER TABLE `projects`
-  MODIFY `ProjectID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `ProjectID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `projectservices`
@@ -349,13 +406,19 @@ ALTER TABLE `servicerequests`
 -- AUTO_INCREMENT for table `services`
 --
 ALTER TABLE `services`
-  MODIFY `service_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `service_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
   MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `vehicles`
+--
+ALTER TABLE `vehicles`
+  MODIFY `VehicleID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Constraints for dumped tables
@@ -365,12 +428,20 @@ ALTER TABLE `users`
 -- Constraints for table `boqitems`
 --
 ALTER TABLE `boqitems`
-  ADD CONSTRAINT `fk_boqitems_project` FOREIGN KEY (`ProjectID`) REFERENCES `projects` (`ProjectID`) ON UPDATE CASCADE;
+  ADD CONSTRAINT `fk_boqitems_boq` FOREIGN KEY (`BOQID`) REFERENCES `boqs` (`BOQID`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `boqs`
+--
+ALTER TABLE `boqs`
+  ADD CONSTRAINT `fk_boq_project` FOREIGN KEY (`ProjectID`) REFERENCES `projects` (`ProjectID`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_boq_user` FOREIGN KEY (`CreatedBy`) REFERENCES `users` (`user_id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 --
 -- Constraints for table `heavyvehiclerequests`
 --
 ALTER TABLE `heavyvehiclerequests`
+  ADD CONSTRAINT `fk_heavy_vehicle_inventory` FOREIGN KEY (`VehicleID`) REFERENCES `vehicles` (`VehicleID`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_heavy_vehicle_project` FOREIGN KEY (`ProjectID`) REFERENCES `projects` (`ProjectID`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_heavy_vehicle_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON UPDATE CASCADE;
 
@@ -378,7 +449,7 @@ ALTER TABLE `heavyvehiclerequests`
 -- Constraints for table `maintenancecosts`
 --
 ALTER TABLE `maintenancecosts`
-  ADD CONSTRAINT `fk_maintenance_project` FOREIGN KEY (`ProjectID`) REFERENCES `projects` (`ProjectID`) ON UPDATE CASCADE;
+  ADD CONSTRAINT `fk_maintenance_project` FOREIGN KEY (`ProjectID`) REFERENCES `projects` (`ProjectID`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `projectimages`
@@ -390,7 +461,7 @@ ALTER TABLE `projectimages`
 -- Constraints for table `projects`
 --
 ALTER TABLE `projects`
-  ADD CONSTRAINT `fk_projects_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON UPDATE CASCADE;
+  ADD CONSTRAINT `fk_projects_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 --
 -- Constraints for table `projectservices`

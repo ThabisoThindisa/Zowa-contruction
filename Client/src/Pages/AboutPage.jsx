@@ -1,13 +1,41 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Callout } from "../App.jsx";
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
 import HeaderImage from "../../images/Header images/dump-truck-pit-mine.jpg";
 import { Link, useNavigate } from "react-router-dom";
 import "../css/about.css";
+import { GetAllEntry } from "../Helper/helperFunctions.js"
 
 export default function AboutPage() {
     const navigate = useNavigate();
+    const [ourServices, setOurServises] = useState([])
+    const [Error, setError] = useState("");
+    const [Loading, setLoading] = useState("");
+
+    //Get the services from the Server.
+    useEffect(() => {
+
+        const DisplayAllServices = async () => {
+            try {
+                const Service_List = await GetAllEntry("services");
+                if (!Array.isArray(Service_List)) {
+                    throw new Error("No available services..");
+                }
+                setOurServises(Service_List);
+            } catch (fetchError) {
+                setError(fetchError instanceof Error ? fetchError.message : "Unable to load projects.");
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        DisplayAllServices()
+
+    }, [])
+
+
+
     return (
         <>
             <PageHero
@@ -47,6 +75,7 @@ export default function AboutPage() {
                     </p>
                 </div>
             </section>
+
             <section className="values-section">
                 <div className="page-width">
                     <div className="section-topline">
@@ -55,49 +84,32 @@ export default function AboutPage() {
                     </div>
 
                     <div className="Aboutinfo-section">
-                        <div className="Aboutinfo-card">
-                            <div className="info-icon">🏢</div>
-                            <h3>1. Road Construction and Maintenance</h3>
-                            <p>
-                                Road construction, rehabilitation, repairs and ongoing maintenance to improve road safety and accessibility.
-                                We take pride in the details and stay accountable for the quality of our work.
-                            </p>
-                        </div>
 
-                        <div className="Aboutinfo-card">
-                            <div className="Aboutinfo-icon">🚰</div>
-                            <h3>2. Stormwater Management and Drainage</h3>
-                            <p>
-                                Drainage systems, stormwater channels, culverts and water-management
-                                infrastructure.Strong outcomes come from listening, communicating
-                                and respecting every partner.
-                            </p>
+                        {ourServices.map((service) => (
+                            <div
+                                className="Aboutinfo-card"
+                                key={service.service_id}
+                            >
 
-                        </div>
+                                <div className="Aboutinfo-icon">
+                                    {service.service_icon}
+                                </div>
 
-                        <div className="Aboutinfo-card">
-                            <div className="info-icon">👷🏽‍♂️</div>
-                            <h3>3. Civil Construction</h3>
-                            <p>
-                                Think long term Construction and infrastructure development
-                                projects delivered with attention to quality and project
-                                requirements.
-                            </p>
-                        </div>
+                                <h3>{service.service_name}</h3>
 
-                        <div className="Aboutinfo-card">
-                            <div className="info-icon">🪙</div>
-                            <h3>4. Bill of Quantities (BOQ) and Cost Estimation</h3>
-                            <p>
-                                Project costing, quantity calculations, material estimates
-                                and budgeting support. Project costing, quantity calculations,
-                                material estimates and budgeting support.
-                            </p>
+                                <p>{service.service_description}</p>
 
-                        </div>
+                                <span className="service-category">
+                                    {service.service_category}
+                                </span>
+
+                            </div>
+                        ))}
+
                     </div>
+
                 </div>
-            </section>
+            </section >
         </>
     );
 }

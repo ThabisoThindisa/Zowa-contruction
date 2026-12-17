@@ -1,18 +1,9 @@
-
-/* ===================================
-   PROJECT SELECTION
-=================================== */
-
 .project-selection {
     width: 100%;
     padding: 20px;
     color: #26352d;
     box-sizing: border-box;
 }
-
-/* ===================================
-   PROJECT BANNER
-=================================== */
 
 .project-banner {
     width: 100%;
@@ -46,10 +37,6 @@
     color: #e8efeb;
     line-height: 1.6;
 }
-
-/* ===================================
-   SEARCH AND FILTER TOOLBAR
-=================================== */
 
 .project-toolbar {
     display: flex;
@@ -113,20 +100,12 @@
     background-color: #286b4d;
 }
 
-/* ===================================
-   PROJECT GRID
-=================================== */
-
 .project-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     width: 100%;
 }
-
-/* ===================================
-   PROJECT CARD
-=================================== */
 
 .project-card {
     display: flex;
@@ -148,10 +127,6 @@
     transform: translateY(-3px);
     box-shadow: 0 7px 18px rgba(0, 0, 0, 0.09);
 }
-
-/* ===================================
-   PROJECT CARD MAIN CONTENT
-=================================== */
 
 .project-card-main {
     display: flex;
@@ -303,9 +278,6 @@
     background-color: #286b4d;
 }
 
-/* ===================================
-   NO PROJECTS FOUND
-=================================== */
 
 .no-projects {
     width: 100%;
@@ -328,9 +300,6 @@
     font-size: 14px;
 }
 
-/* ===================================
-   BOTTOM INFORMATION
-=================================== */
 
 .project-grid-bottom {
     margin-top: 25px;
@@ -344,10 +313,6 @@
     margin: 0;
     font-size: 13px;
 }
-
-/* ===================================
-   TABLET RESPONSIVENESS
-=================================== */
 
 @media (max-width: 1100px) {
 
@@ -363,10 +328,6 @@
         flex: 1 1 250px;
     }
 }
-
-/* ===================================
-   MOBILE RESPONSIVENESS
-=================================== */
 
 @media (max-width: 600px) {
 

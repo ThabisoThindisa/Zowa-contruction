@@ -6,7 +6,6 @@ import StructuralLayout from "./src/components/StructuralLayout";
 import Home from "./src/Pages/HomePage";
 import AboutPage from "./src/Pages/AboutPage";
 import Services from "./src/Pages/ServicesPage";
-//import Projects from "./src/Pages/ProjectsPage";
 import Projects from "./src/Pages/ProjectGrid"
 import Contact from "./src/Pages/ContactPage";
 import AuthPage from "./src/Pages/AuthPage";
@@ -21,7 +20,7 @@ function AppRoutes() {
                 <Route element={<StructuralLayout />}>
                     <Route path="/welcome" element={<Home />} />
                     <Route path="/about" element={<AboutPage />} />
-                    <Route path="/services" element={<Services />} />
+                    <Route path="/Project_Cost" element={<Services />} />
                     <Route path="/projects" element={<Projects />} />
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/profile" element={<ProfilePage />} />
