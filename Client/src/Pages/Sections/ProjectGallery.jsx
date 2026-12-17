@@ -1,9 +1,12 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { GetAllEntry } from "../../Helper/helperFunctions.js"
 
 export default function ProjectGallery({ compact = false }) {
 
     const [activeFilter, setActiveFilter] = useState("All projects");
+    const [projects, setProjects] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
     // Project categories
     const filters = [
@@ -12,7 +15,23 @@ export default function ProjectGallery({ compact = false }) {
         "Water Infrastructure"
     ];
 
+    useEffect(() => {
+        const fetchProjects = async () => {
+            try {
+                const data = await GetAllEntry("projects");
+                if (!Array.isArray(data)) {
+                    throw new Error("The projects response is not a list.");
+                }
+                setProjects(data);
+            } catch (fetchError) {
+                setError(fetchError instanceof Error ? fetchError.message : "Unable to load projects.");
+            } finally {
+                setLoading(false);
+            }
+        };
 
+        fetchProjects();
+    }, []);
 
     // Filter projects by category
     const visibleProjects = projects.filter((project) => {

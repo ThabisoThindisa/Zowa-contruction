@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import ArrowIcon from "./ArrowIcon.jsx";
 
 const navigation = [
+  { label: "Home", href: "/welcome" },
   { label: "About us", href: "/about" },
   { label: "Our Services", href: "/services" },
   { label: "Our projects", href: "/projects" },
@@ -95,7 +96,7 @@ function SiteFooter() {
 export default function StructuralLayout() {
   const { pathname } = useLocation();
   const pageTitles = {
-    "/": "Home",
+    "/welcome": "Home",
     "/about": "About us",
     "/services": "What we do",
     "/projects": "Our projects",

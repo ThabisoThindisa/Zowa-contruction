@@ -5,6 +5,7 @@ import "../css/ProjectGrid.css";
 import PageHero from "../components/PageHero.jsx";
 import ProjectImage from "../../images/steel-pipelines-cables-plant.jpg"
 import { GetAllEntry, formatDateTime } from "../Helper/helperFunctions.js"
+import "../../../Server/images/ProjectImages/workers-placing-new-coating-asphalt-road.jpg"
 
 export default function ProjectGrid() {
     const navigate = useNavigate();
@@ -123,7 +124,7 @@ export default function ProjectGrid() {
 
                     <button
                         className="new-boq-btn"
-                        onClick={() => navigate("/BOQ/Create")}
+                        onClick={() => navigate("/Invoices")} //Re-direct to invoices
                     >
                         + New BOQ
                     </button>
@@ -136,7 +137,7 @@ export default function ProjectGrid() {
                         <div className="project-card" key={project.ProjectID}>
                             <div className="project-card-main">
                                 <img
-                                    src={project.image || ProjectImage}
+                                    src={project.ImageURL || ProjectImage}
                                     alt={project.ProjectName}
                                     className="project-image"
                                 />

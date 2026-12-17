@@ -614,6 +614,7 @@ textarea:focus-visible {
   position: absolute;
   inset: 0;
   width: 100%;
+  border-radius: 7px;
   height:72%;
 }
 
@@ -1383,7 +1384,7 @@ textarea:focus-visible {
 
 .inner-hero h1 {
   margin: 22px 0 0;
-  font: 600 clamp(54px, 7vw, 82px)/1.04 var(--font-display);
+  font: 600 clamp(34px, 7vw, 62px)/1.04 var(--font-display);
   letter-spacing: -0.07em;
 }
 

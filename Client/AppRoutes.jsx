@@ -19,7 +19,7 @@ function AppRoutes() {
         <BrowserRouter>
             <Routes>
                 <Route element={<StructuralLayout />}>
-                    <Route path="/" element={<Home />} />
+                    <Route path="/welcome" element={<Home />} />
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/services" element={<Services />} />
                     <Route path="/projects" element={<Projects />} />
