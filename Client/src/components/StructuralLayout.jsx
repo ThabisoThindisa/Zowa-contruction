@@ -115,7 +115,7 @@ export default function StructuralLayout() {
   const pageTitles = {
     "/welcome": "Home",
     "/about": "About us",
-    "/services": "What we do",
+    "/Project_Cost": "BOQ & Cost Estimation",
     "/projects": "Our projects",
     "/Invoices": "Bill of Quantities",
     "/Vehicles": "Plant and Machinery hire",

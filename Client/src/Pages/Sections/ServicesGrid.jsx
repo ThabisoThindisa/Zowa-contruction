@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import ArrowIcon from "../../components/ArrowIcon.jsx";
-import { services } from "../../components/siteData.js";
 
 function ServiceIcon({ name }) {
     const paths = {

@@ -10,7 +10,7 @@ const router = express.Router();
 
 router.get("/services", getServices);
 router.get("/projects", GetAllProjects);
-router.get("/heavyvehiclerequests", GetAllHeavyVehicles);
+router.get("/vehicles", GetAllHeavyVehicles);
 router.post("/auth/register", register);
 router.post("/auth/login", login);
 

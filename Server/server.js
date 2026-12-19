@@ -2,9 +2,9 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
-
 const { connectDB } = require("./config/db");
 const { initializeAuthTable } = require("./controllers/authController");
+const path = require("path");
 
 const app = express();
 const routes = require("./routes/Routes");
@@ -22,6 +22,10 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api", routes);
+app.use(
+    "/images",
+    express.static(path.join(__dirname, "images/Plant hire"))
+);
 
 // Start server
 const PORT = process.env.PORT || 5000;

@@ -13,7 +13,7 @@ const costOptions = [
     },
     {
         id: 2,
-        title: "My BOQ – Bill of Quantities",
+        title: "My BOQ (Bill of Quantities)",
         description: "View, manage and update your saved Bills of Quantities.",
         icon: "📁",
         link: "/boq/my-boqs"

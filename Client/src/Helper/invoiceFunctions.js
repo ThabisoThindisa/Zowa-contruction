@@ -1,11 +1,26 @@
 
 export const createBOQItem = () => ({
-    vehicleRequestId: "",
-    type: "Plant Hire",
-    description: "",
+    //VehicleID	VehicleName	VehicleType	VehicleDescription	VehicleImage	RatePerDay	VehicleQuantity	AvailabilityStatus
+    VehicleID: "",
+    VehicleType: "Plant Hire",
+    VehicleDescription: "",
     unit: 1,
-    quantity: 1,
-    rate: 0
+    VehicleQuantity: 1,
+    RatePerDay: 0
+});
+
+//Store the information of the BOQ created
+export const CreateBOQForm = () => ({
+        companyName: "",
+        contactNumber: "",
+        email: "",
+        projectName: "",
+        projectLocation: "",
+        boqDate: new Date().toISOString().split("T")[0],
+        boqEndDate: "",
+        vatRate: 15,
+        notes: ""
+
 });
 
 export const updateBOQItem = (items, index, field, value) => {
@@ -26,7 +41,7 @@ export const removeBOQItem = (items, index) => {
 export const calculateBOQTotals = (items, vatRate) => {
     const subtotal = items.reduce(
         (total, item) =>
-            total + Number(item.quantity) * Number(item.rate) * Number(item.unit),
+            total + Number(item.VehicleQuantity) * Number(item.RatePerDay) * Number(item.unit),
         0
     );
 

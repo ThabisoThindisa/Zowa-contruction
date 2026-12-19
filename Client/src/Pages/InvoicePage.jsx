@@ -23,7 +23,6 @@ import {
 export default function InvoicePage() {
 
     const [form, setForm] = useState({
-        clientName: "",
         companyName: "",
         contactNumber: "",
         email: "",
@@ -44,19 +43,19 @@ export default function InvoicePage() {
         });
     };
 
-    // BOQ ITEMS
+    //------------------- BOQ ITEMS--------------------
     const [items, setItems] = useState([
         createBOQItem()
     ]);
 
-    // Update BOQ item
+    //--------------- Update BOQ item--------------------
     const updateItem = (index, field, value) => {
         setItems(current =>
             updateBOQItem(current, index, field, value)
         );
     };
 
-    // Add BOQ item
+    //---------------Add BOQ item--------------------
     const addItem = () => {
         setItems(current => [
             ...current,
@@ -91,6 +90,38 @@ export default function InvoicePage() {
         console.log("BOQ Data:", boqData);
 
         alert("BOQ form prepared successfully!");
+    };
+
+    const handleSubmitForm = async (e) => {
+        e.preventDefault();
+
+        try {
+            const response = await fetch(
+                "http://localhost:4000/api/AddBOQ",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "include",
+                    body: JSON.stringify(formData)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Failed to save project");
+            }
+
+            alert("Project successfully added!");
+
+            console.log(data);
+
+        } catch (error) {
+            console.error("Error:", error);
+            alert(error.message);
+        }
     };
 
     return (

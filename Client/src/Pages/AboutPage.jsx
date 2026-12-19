@@ -1,10 +1,9 @@
 
 import React, { useEffect, useState } from "react";
-import { Callout } from "../App.jsx";
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
 import HeaderImage from "../../images/Header images/dump-truck-pit-mine.jpg";
 import { Link, useNavigate } from "react-router-dom";
-import "../css/about.css";
+import "../css/about.css"; //Page css
 import { GetAllEntry } from "../Helper/helperFunctions.js"
 
 export default function AboutPage() {
@@ -63,8 +62,6 @@ export default function AboutPage() {
                         infrastructure services company focused on providing
                         practical, efficient and cost-effective solutions for
                         construction and maintenance projects.
-
-
                     </p>
                     <p>
                         We aim to support clients across various sectors by
@@ -75,7 +72,6 @@ export default function AboutPage() {
                     </p>
                 </div>
             </section>
-
             <section className="values-section">
                 <div className="page-width">
                     <div className="section-topline">
@@ -99,9 +95,9 @@ export default function AboutPage() {
 
                                 <p>{service.service_description}</p>
 
-                                <span className="service-category">
+                                <a href="/Project_Cost" className="service-category">
                                     {service.service_category}
-                                </span>
+                                </a>
 
                             </div>
                         ))}

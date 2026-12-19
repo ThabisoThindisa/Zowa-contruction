@@ -1,57 +1,37 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import PageHero, { Eyebrow } from "../components/PageHero.jsx";
+import PageHero from "../components/PageHero.jsx";
+import { GetAllEntry } from "../Helper/helperFunctions.js"
 import HireImage from "../../images/Header images/close-up-seeder-attached-tractor-field.jpg"
 import "../css/ProjectCostGrid.css"
 
-const costOptions = [
-    {
-        id: 1,
-        title: "Excavators",
-        description: "Suitable for excavation, trenching, earthmoving, foundation preparation and drainage installation",
-        link: "/services",
-        image: '../../images/yellow-excavator-digging-ore-rich-rock-open-pit-mine.jpg'
-    },
-    {
-        id: 2,
-        title: "TLBs",
-        description: "Versatile equipment for digging, loading, trenching, backfilling and general construction work.",
-        link: "/services",
-        image: '../../images/heavy-excavator-digging-day-light.jpg'
-    },
-    {
-        id: 3,
-        title: "Bulldozers",
-        description: "Used for land clearing, soil pushing, ground preparation and large-scale earthworks.",
-        // Image: "../../images/Plant/Bulldozer.png"
-        image: '../../images/heavy-excavator-digging-day-light.jpg'
-    },
-    {
-        id: 4,
-        title: "Graders",
-        description: "Designed for road levelling, surface preparation, grading and road maintenance.",
-        link: "/services",
-        Image: ""
-    },
-    {
-        id: 4,
-        title: "Rollers and Compactors",
-        description: "Used for soil compaction, road construction and preparing stable surfaces.",
-
-        link: "/Vehicles"
-    },
-    {
-        id: 5,
-        title: "Dump trucks",
-        description: "Suitable for transporting soil, gravel, sand, rubble and other construction materials.",
-        link: "/services",
-        Image: ""
-    }
-];
-
-//////
 export default function PlantHirePage() {
     const navigate = useNavigate();
+    const [allVehicles, setAllVehicles] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        const fetchVehicles = async () => {
+            try {
+                setLoading(true);
+                setError("");
+                const vehicleData = await GetAllEntry("vehicles");
+                if (!Array.isArray(vehicleData)) {
+                    throw new Error("Vehicles response was not a list.");
+                }
+                setAllVehicles(vehicleData);
+            } catch (fetchError) {
+                console.error("Error fetching vehicles:", fetchError);
+                setError(fetchError.message || "Failed to retrieve vehicles.");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchVehicles();
+    }, []);
+
     return (
         <>
             <PageHero
@@ -75,41 +55,50 @@ export default function PlantHirePage() {
                 </div>
 
 
-                <div className="project-cost-grid" >
-                    {costOptions.map((option) => (
-                        <article
-                            className="project-cost-card"
-                            key={option.id}
-                            onClick={() => navigate(option.link)}
-                            role="button"
-                            tabIndex={0}
-                            onKeyDown={(e) => {
-                                if (e.key === "Enter" || e.key === " ") {
-                                    e.preventDefault();
-                                    navigate(option.link);
-                                }
-                            }}
-                        >
-                            {/* Service Image */}
-                            <div className="project-cost-image">
-                                <img
-                                    src={option.image}
-                                    alt={option.title}
-                                />
-                            </div>
+                {loading && <p role="status">Loading vehicles...</p>}
+                {error && <p className="error-message" role="alert">{error}</p>}
+                {!loading && !error && allVehicles.length === 0 && (
+                    <p>No vehicles are currently available.</p>
+                )}
 
-                            <div className="project-cost-content">
-                                <h3>{option.title}</h3>
-                                <p>{option.description}</p>
-                            </div>
 
-                            <div className="project-cost-link">
-                                <span>Explore service</span>
-                                <span>→</span>
-                            </div>
-                        </article>
-                    ))}
-                </div>
+                {!loading && !error && allVehicles.length > 0 && (
+                    <div className="project-cost-grid">
+                        {allVehicles.map((option) => (
+                            <article
+                                className="project-cost-card"
+                                key={option.VehicleID}
+                                //onClick={() => navigate(option.link)}
+                                role="button"
+                                tabIndex={0}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter" || e.key === " ") {
+                                        e.preventDefault();
+                                        navigate("/");
+                                    }
+                                }}
+                            >
+
+                                <div className="project-cost-image">
+                                    <img
+                                        src={option.VehicleImage}
+                                        alt={option.VehicleName}
+                                    />
+                                </div>
+
+                                <div className="project-cost-content">
+                                    <h3>{option.VehicleName}</h3>
+                                    <p>{option.VehicleDescription}</p>
+                                </div>
+
+                                <div className="project-cost-link">
+                                    <span>Explore service</span>
+                                    <span>→</span>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                )}
 
             </section>
 

@@ -18,9 +18,9 @@ export default function BOQItemsTable({
                 setLoading(true);
                 setError("");
 
-                const vehicleData = await GetAllEntry("heavyvehiclerequests");
+                const vehicleData = await GetAllEntry("vehicles");
                 if (!Array.isArray(vehicleData)) {
-                    throw new Error("Vehicle requests response was not a list.");
+                    throw new Error("Vehicles response was not a list.");
                 }
 
                 setVehicles(vehicleData);
@@ -57,29 +57,26 @@ export default function BOQItemsTable({
                     <tbody>
                         {items.map((item, index) => {
                             const amount =
-                                Number(item.quantity) *
-                                Number(item.rate) * Number(item.unit);
+                                Number(item.VehicleQuantity) *
+                                Number(item.RatePerDay) * Number(item.unit);
 
                             return (
                                 <tr key={index}>
                                     <td>
                                         <select
-                                            value={item.vehicleRequestId || ""}
+                                            value={item.VehicleID || ""}
                                             onChange={(e) => {
                                                 const vehicle = vehicles.find(
                                                     (entry) =>
-                                                        String(entry.VehicleRequestID) === e.target.value
+                                                        String(entry.VehicleID) === e.target.value
                                                 );
 
-                                                updateItem(index, "vehicleRequestId", e.target.value);
-                                                updateItem(index, "type", vehicle?.VehicleType || "");
-
-                                                if (vehicle) {
-                                                    updateItem(index, "description", vehicle.MachineryDescription || "");
-                                                    updateItem(index, "unit", vehicle.unit ?? 1);
-                                                    updateItem(index, "quantity", vehicle.Quantity ?? 1);
-                                                    updateItem(index, "rate", vehicle.RatePerDay ?? 0);
-                                                }
+                                                updateItem(index, "VehicleID", e.target.value);
+                                                updateItem(index, "VehicleType", vehicle?.VehicleType || "");
+                                                updateItem(index, "VehicleDescription", vehicle?.VehicleDescription || "");
+                                                updateItem(index, "unit", vehicle?.unit ?? 1);
+                                                updateItem(index, "VehicleQuantity", vehicle?.VehicleQuantity ?? 1);
+                                                updateItem(index, "RatePerDay", vehicle?.RatePerDay ?? 0);
                                             }}
                                             required
                                         >
@@ -88,19 +85,15 @@ export default function BOQItemsTable({
                                                     ? "Loading vehicles..."
                                                     : vehicles.length
                                                         ? "Select Vehicle Request"
-                                                        : "No vehicle requests available"}
+                                                        : "No vehicles available"}
                                             </option>
 
                                             {vehicles.map((vehicle) => (
                                                 <option
-                                                    key={vehicle.VehicleRequestID}
-                                                    value={vehicle.VehicleRequestID}
+                                                    key={vehicle.VehicleID}
+                                                    value={vehicle.VehicleID}
                                                 >
                                                     {vehicle.VehicleType}
-                                                    {vehicle.u_first_name || vehicle.u_last_name
-                                                        ? ` - ${[vehicle.u_first_name, vehicle.u_last_name].filter(Boolean).join(" ")}`
-                                                        : ""}
-
                                                 </option>
                                             ))}
                                         </select>
@@ -108,10 +101,10 @@ export default function BOQItemsTable({
 
                                     <td>
                                         <input
-                                            value={item.description}
+                                            value={item.VehicleDescription}
                                             placeholder="Description"
                                             onChange={(e) =>
-                                                updateItem(index, "description", e.target.value)
+                                                updateItem(index, "VehicleDescription", e.target.value)
                                             }
                                             required
                                         />
@@ -135,9 +128,9 @@ export default function BOQItemsTable({
                                             type="number"
                                             min="0"
                                             step="1"
-                                            value={item.quantity}
+                                            value={item.VehicleQuantity}
                                             onChange={(e) =>
-                                                updateItem(index, "quantity", e.target.value)
+                                                updateItem(index, "VehicleQuantity", e.target.value)
                                             }
                                             required
                                         />
@@ -148,9 +141,9 @@ export default function BOQItemsTable({
                                             type="number"
                                             min="0"
                                             step="0.01"
-                                            value={item.rate}
+                                            value={item.RatePerDay}
                                             onChange={(e) =>
-                                                updateItem(index, "rate", e.target.value)
+                                                updateItem(index, "RatePerDay", e.target.value)
                                             }
                                             required
                                         />

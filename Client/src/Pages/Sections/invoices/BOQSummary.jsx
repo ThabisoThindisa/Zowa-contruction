@@ -15,7 +15,12 @@ export default function BOQSummary({
             <div className="boq-summary">
 
                 <p>
-                    <strong> Subtotal: R {subtotal.toFixed(2)}</strong>
+                    <strong>
+                        Subtotal: R {subtotal.toLocaleString("en-ZA", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        })}
+                    </strong>
                 </p>
 
                 <p>
@@ -32,12 +37,21 @@ export default function BOQSummary({
 
                 <p>
                     VAT Amount:
-                    <strong>R {vat.toFixed(2)}</strong>
+                    <strong>
+                        R {vat.toLocaleString("en-ZA", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        })}
+
+                    </strong>
                 </p>
 
                 <h3>
                     Grand Total:
-                    R {grandTotal.toFixed(2)}
+                    R {grandTotal.toLocaleString("en-ZA", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    })}
                 </h3>
 
             </div>
