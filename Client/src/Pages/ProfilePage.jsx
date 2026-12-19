@@ -71,11 +71,11 @@ export default function ProfilePage() {
               <p role="alert">{error}</p>
             ) : profileUser ? (
               <>
-                <h3>Welcome {userName}</h3>
-                <p>Email: {profileUser.u_email}</p>
-                <p>Phone: {profileUser.u_phone || "Not provided"}</p>
-                <p>Role: {profileUser.u_role}</p>
-                <p>Account Status: {profileUser.u_account_status}</p>
+                <h1>Welcome {userName}</h1>
+                <h3>Email: {profileUser.u_email}</h3>
+                <h3>Phone: {profileUser.u_phone || "Not provided"}</h3>
+                <h3>Role: {profileUser.u_role}</h3>
+                <h3>Account Status: {profileUser.u_account_status}</h3>
                 <Link className="text-link" to="/contact">Contact our team <ArrowIcon /></Link>
               </>
             ) : (

@@ -124,7 +124,7 @@ export default function ProjectGrid() {
 
                     <button
                         className="new-boq-btn"
-                        onClick={() => navigate("/Invoices")} //Re-direct to invoices
+                        onClick={() => navigate("/Plant_Invoice")} //Re-direct to invoices
                     >
                         + New BOQ
                     </button>

@@ -4,7 +4,6 @@ const cors = require("cors");
 require("dotenv").config();
 const { connectDB } = require("./config/db");
 const { initializeAuthTable } = require("./controllers/authController");
-const { initializeContactMessagesTable } = require("./controllers/queryController");
 const path = require("path");
 
 const app = express();
@@ -38,7 +37,6 @@ const startServer = async () => {
         }
         await connectDB();
         await initializeAuthTable();
-        await initializeContactMessagesTable();
 
         app.listen(PORT, () => {
             console.log(`Server running on http://localhost:${PORT}`);

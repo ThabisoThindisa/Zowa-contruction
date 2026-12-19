@@ -20,7 +20,7 @@ import {
 } from "../Helper/invoiceFunctions.js";
 
 
-export default function InvoicePage() {
+export default function PlantBOQ() {
 
     const [form, setForm] = useState({
         companyName: "",
@@ -128,9 +128,9 @@ export default function InvoicePage() {
         <>
 
             <PageHero
-                eyebrow="BOQ (Bill of Quantities)"
-                title={<>Bill of Quantities Management.</>}
-                description="Create, manage and review detailed Bills of Quantities for plant hire, equipment hire, maintenance and civil construction services."
+                eyebrow="Request Plant Hire & Service Hire"
+                title={<>Plant & Machinery Hire Management.</>}
+                description="Access reliable construction machinery, heavy equipment and professional services to support your construction, maintenance and infrastructure projects."
                 image={BOQImage}
             />
 

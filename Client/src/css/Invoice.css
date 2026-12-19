@@ -172,6 +172,51 @@ border-radius: 8px;
     cursor: pointer;
 }
 
+.service-selection {
+    max-width: 420px;
+    margin-bottom: 18px;
+}
+
+.service-selection label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.service-selection select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #d5ddd8;
+    border-radius: 5px;
+    background: #ffffff;
+}
+
+.service-table-wrapper {
+    width: 100%;
+}
+
+.boq-table.service-table {
+    min-width: 600px;
+    table-layout: auto;
+}
+
+.service-table th:nth-child(1),
+.service-table td:nth-child(1) {
+    width: 22%;
+}
+
+.service-table th:nth-child(2),
+.service-table td:nth-child(2) {
+    width: 28%;
+}
+
+.service-table th:nth-child(3),
+.service-table td:nth-child(3) {
+    width: 50%;
+}
+
 .add-item-btn {
     margin-top: 15px;
     background: #245c3b;
