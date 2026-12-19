@@ -167,7 +167,7 @@ export default function ProjectGrid() {
                             <div className="project-card-footer">
 
                                 <div className="project-dates">
-                                    <span>👷 Project type: {project.ProjectName || "Not set"}</span>
+                                    <span>👷 Project: {project.ProjectName || "Not set"}</span>
                                     <span>📍 Project location: {project.Location || "Not set"}</span>
                                     <span>📅 Start: {formatDateTime(project.StartDate) || "Not set"}</span>
                                     <span>📅 End: {formatDateTime(project.EndDate) || "Not set"}</span>

@@ -24,7 +24,6 @@ export const addEntryRequest = async (myEntry,urlName) => {
     const isFormData = myEntry instanceof FormData;
     const response = await fetch(API_URL + urlName, {
         method: 'POST',
-        credentials: 'include',
         headers: isFormData ? undefined : {
             'Content-Type': 'application/json'
         },

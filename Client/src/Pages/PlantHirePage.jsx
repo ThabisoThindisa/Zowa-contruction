@@ -53,7 +53,7 @@ export default function PlantHirePage() {
                 image={HireImage}
             />
 
-            <section className="project-cost-section" style={{ marginLeft: "2cm", marginTop: "10cm" }}>
+            <section className="project-cost-section plant-hire-page-section">
                 <div className="project-cost-header">
                     <span className="section-eyebrow">PLANT AND MACHINERY HIRE</span>
                     <h2>The Right Equipment for Your Project</h2>

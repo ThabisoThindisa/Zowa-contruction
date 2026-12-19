@@ -1,13 +1,13 @@
 
 import React, { useState, useEffect } from "react";
-import { ContactForm } from "../App.jsx";
+import ContactForm from "./Sections/ContactForm.jsx";
 import {
     MapPin, Phone, Mail, Clock
 } from "lucide-react";
-import ArrowIcon from "../components/ArrowIcon.jsx";
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
 import COntactImage from "../../images/Header images/closeup-office-wired-telephone.jpg"
 import "../css/contactUs.css";
+
 
 export default function ContactPage() {
 

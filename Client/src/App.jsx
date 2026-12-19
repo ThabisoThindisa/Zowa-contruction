@@ -44,7 +44,7 @@ export function HomePage() {
 
               <Link
                 className="text-link text-link--light"
-                to="/Project Cost Estimation"
+                to="/Project_Cost"
               >
                 Explore our services <ArrowIcon />
               </Link>
@@ -109,123 +109,5 @@ export function HomePage() {
       </section>
 
     </>
-  );
-}
-
-
-export function ContactForm() {
-
-  const [formSent, setFormSent] = useState(false);
-
-  function handleSubmit(event) {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const message = formData.get("message");
-
-    const subject = encodeURIComponent(
-      `Website enquiry from ${name}`
-    );
-
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}`
-    );
-
-    window.location.href =
-      `mailto:hello@civitech.co.za?subject=${subject}&body=${body}`;
-
-    setFormSent(true);
-  }
-
-  if (formSent) {
-    return (
-      <div className="form-success" role="status">
-
-        <span className="success-mark">✓</span>
-
-        <h3>Your email app should open.</h3>
-
-        <p>
-          Your enquiry is ready to send. If it didn't open,
-          email us directly using the link below.
-        </p>
-
-        <a
-          className="text-link"
-          href="mailto:hello@civitech.co.za"
-        >
-          Email us directly <ArrowIcon />
-        </a>
-
-      </div>
-    );
-  }
-
-  return (
-    <form className="contact-form" onSubmit={handleSubmit}>
-
-      <label>
-        Your name
-        <input
-          name="name"
-          type="text"
-          placeholder="How should we address you?"
-          required
-        />
-      </label>
-
-      <label>
-        Email address
-        <input
-          name="email"
-          type="email"
-          placeholder="you@company.com"
-          required
-        />
-      </label>
-
-      <label>
-        Tell us about your project
-        <textarea
-          name="message"
-          rows="3"
-          placeholder="A few details to get us started..."
-          required
-        />
-      </label>
-
-      <button className="button button--dark" type="submit">
-        Send an enquiry <ArrowIcon />
-      </button>
-
-      <span className="form-note">
-        We'll only use your details to get back to you.
-      </span>
-
-    </form>
-  );
-}
-
-export function Callout() {
-
-  return (
-    <section className="callout-section">
-
-      <div className="page-width callout-content">
-
-
-        <Link
-          className="button button--accent"
-          to="/contact"
-        >
-          Talk to our team <ArrowIcon />
-        </Link>
-
-      </div>
-
-    </section>
   );
 }

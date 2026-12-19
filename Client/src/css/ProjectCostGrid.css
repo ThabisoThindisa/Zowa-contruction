@@ -1,9 +1,9 @@
 
 .project-cost-section {
-    padding: 0px 0;
-    width: 100%;
-    transform: translateY(-7cm);
-    margin-top: -1cm;
+    box-sizing: border-box;
+    width: min(1200px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 0;
 }
 
 .project-cost-header {
@@ -34,8 +34,6 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
-    margin-left: 1cm;
-    margin-right: 5cm;
 }
 
 .project-cost-card {
@@ -77,13 +75,14 @@
     font-size: 18px;
     margin-bottom: 10px;
 }
-.boq-section > * {
-    transform: translateX(1cm);
+.services-boq-section .boq-section {
+    padding: 72px 0 32px;
 }
 
-.boq-section {
-    margin-top: 0;
-    padding-top: 0;
+.services-plant-section,
+.plant-hire-page-section {
+    padding-top: 56px;
+    padding-bottom: 88px;
 }
 
 .project-cost-content p {
@@ -115,11 +114,21 @@
 
 @media (max-width: 600px) {
     .project-cost-section {
-        padding: 45px 0;
+        width: calc(100% - 32px);
     }
 
     .project-cost-header h2 {
         font-size: 26px;
+    }
+
+    .services-boq-section .boq-section {
+        padding: 56px 0 24px;
+    }
+
+    .services-plant-section,
+    .plant-hire-page-section {
+        padding-top: 40px;
+        padding-bottom: 64px;
     }
 
     .project-cost-grid {
