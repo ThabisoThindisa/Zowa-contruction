@@ -19,7 +19,7 @@ export default function ContactPage() {
     });
 
     const [contactInfo] = useState({
-        address: "90 Thabo Mbeki Dr, Mokopane, 0601",
+        address: "90 Thabo Mbeki Dr, Mokopane, Limpopo, 0601",
         phone: "+27 12 345 6789",
         email: "info@zowa.co.za",
         weekdays: "Mon - Fri: 08:00 - 17:00",
