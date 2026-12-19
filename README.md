@@ -34,9 +34,5 @@ The API runs on http://localhost:5000. Registration creates both a `users` recor
 - Configure static hosting to rewrite application routes to `index.html` so direct visits and refreshes on routes such as `/OurStories` work.
 - The authentication cookie uses `SameSite=Lax`; deploy the client and API on the same site or proxy API requests through the client origin so browsers send the session cookie.
 
-## Admin Login details
-Email: Homes@gmail.com
-Password: Homes@2026
-
 ## Screenshots
-Display screenshot `.\FosterHomes\ScreenShots`
+Display screenshot `./Zowa-contruction/Website screenshots`
