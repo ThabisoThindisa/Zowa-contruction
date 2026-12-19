@@ -13,13 +13,13 @@ React + Express + MySQL authentication for the `zowa_civilworks` database.
 
 `Server side`
 1. Open the server file and install npm 
-1.1. Type `npm install`
-1.2. type `npm run dev`
+2. Type `npm install`
+3. type `npm run dev`
 
 `client side`
 1. Open the client file and install npm 
-1.1 Type `npm install`
-1.2 type `npm run dev`
+2. Type `npm install`
+3. type `npm run dev`
 
 
 Open http://localhost:5173.
