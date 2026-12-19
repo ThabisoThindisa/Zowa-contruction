@@ -5,7 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import ArrowIcon from "./components/ArrowIcon.jsx";
 import PageHero, { Eyebrow } from "./components/PageHero.jsx";
 
-import HomeImage from "../images/warehouse-smiling-colleagues-scanning-cardboard-box-barcode-chatting.jpg";
+import HomeImage from "../images/Header images/warehouse-smiling-colleagues-scanning-cardboard-box-barcode-chatting.jpg";
 import "./app.css";
 
 export function HomePage() {

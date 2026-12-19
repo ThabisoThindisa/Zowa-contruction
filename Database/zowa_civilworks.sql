@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 17, 2026 at 05:10 PM
+-- Generation Time: Dec 19, 2026 at 09:35 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.1.25
 
@@ -153,6 +153,24 @@ CREATE TABLE `projects` (
   `CreatedAt` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `projects`
+--
+
+INSERT INTO `projects` (`ProjectID`, `user_id`, `ProjectName`, `ProjectDescription`, `Location`, `StartDate`, `EndDate`, `ProjectStatus`, `Budget`, `Category`, `CreatedAt`) VALUES
+(1, NULL, 'Rural Road Construction', 'Construction of rural access roads, gravel road improvements and the development of reliable transport infrastructure for surrounding communities.', 'Mookgophong, Limpopo', '2026-01-15', '2026-06-30', 'Completed', 2500000.00, 'Road Construction & Maintenance', '2026-12-19 07:39:34'),
+(2, NULL, 'Polokwane Road Rehabilitation', 'Rehabilitation of damaged road surfaces, pothole repairs, resurfacing and improvements to existing municipal roads.', 'Polokwane, Limpopo', '2026-03-01', '2026-09-30', 'In Progress', 3800000.00, 'Road Construction & Maintenance', '2026-12-19 07:39:34'),
+(3, NULL, 'Municipal Road Maintenance', 'Routine maintenance of municipal roads, including pothole repairs, gravel reshaping, road grading and shoulder improvements.', 'Mokopane, Limpopo', '2026-02-01', '2026-08-31', 'In Progress', 1800000.00, 'Road Construction & Maintenance', '2026-12-19 07:39:34'),
+(4, NULL, 'Stormwater Drainage Phase 1', 'Installation of stormwater drainage channels, culverts and underground pipelines to improve water flow and prevent flooding.', 'Mookgophong, Limpopo', '2026-04-01', '2026-10-31', 'In Progress', 3200000.00, 'Stormwater Management', '2026-12-19 07:39:34'),
+(5, NULL, 'Urban Flood Prevention Project', 'Development of stormwater management infrastructure, including drainage systems and concrete channels to minimise urban flooding.', 'Polokwane, Limpopo', '2026-05-15', '2026-12-15', 'In Progress', 4500000.00, 'Stormwater Management', '2026-12-19 07:39:34'),
+(6, NULL, 'Community Drainage Improvement', 'Construction and rehabilitation of drainage infrastructure to improve rainwater collection and reduce water accumulation in residential areas.', 'Bela-Bela, Limpopo', '2026-01-20', '2026-05-30', 'Completed', 1500000.00, 'Stormwater Management', '2026-12-19 07:39:34'),
+(7, NULL, 'Water Pipeline Installation', 'Installation of water distribution pipelines to improve access to reliable water supply for residential and community developments.', 'Modimolle, Limpopo', '2026-06-01', '2027-01-31', 'In Progress', 5200000.00, 'Water Infrastructure', '2026-12-19 07:39:34'),
+(8, NULL, 'Municipal Water Network Upgrade', 'Upgrading of existing municipal water infrastructure, including pipeline replacements, connections and network improvements.', 'Mokopane, Limpopo', '2026-07-01', '2027-03-31', 'Planned', 6800000.00, 'Water Infrastructure', '2026-12-19 07:39:34'),
+(9, NULL, 'Water Reservoir Construction', 'Construction of a water storage reservoir and associated infrastructure to improve water storage and distribution capacity.', 'Lephalale, Limpopo', '2026-08-01', '2027-06-30', 'Planned', 7500000.00, 'Water Infrastructure', '2026-12-19 07:39:34'),
+(10, NULL, 'Site Preparation Works', 'Land clearing, excavation, earthworks, ground levelling and preparation of a construction site for infrastructure development.', 'Polokwane, Limpopo', '2026-02-10', '2026-04-30', 'Completed', 950000.00, 'Civil Construction', '2026-12-19 07:39:34'),
+(11, NULL, 'Commercial Foundation Construction', 'Excavation and construction of reinforced concrete foundations for a commercial building development.', 'Thabazimbi, Limpopo', '2026-09-01', '2027-02-28', 'Planned', 4100000.00, 'Civil Construction', '2026-12-19 07:39:34'),
+(12, NULL, 'Concrete Road Construction', 'Construction of concrete access roads, including ground preparation, reinforcement, concrete placement and finishing.', 'Burgersfort, Limpopo', '2026-10-01', '2027-04-30', 'Planned', 2900000.00, 'Road Construction & Maintenance', '2026-12-19 07:39:34');
+
 -- --------------------------------------------------------
 
 --
@@ -249,6 +267,17 @@ CREATE TABLE `vehicles` (
   `CreatedAt` datetime DEFAULT current_timestamp(),
   `UpdatedAt` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `vehicles`
+--
+
+INSERT INTO `vehicles` (`VehicleID`, `VehicleName`, `VehicleType`, `VehicleDescription`, `VehicleImage`, `RatePerDay`, `VehicleQuantity`, `AvailabilityStatus`, `CreatedAt`, `UpdatedAt`) VALUES
+(1, 'CAT 320 Excavator', 'Excavator', 'Heavy-duty hydraulic excavator suitable for excavation, trenching, foundation work and earthmoving.', './images/Plant hire/excavator-action .jpg', 4500.00, 3, 'Available', '2026-12-18 14:05:59', '2026-12-19 10:21:46'),
+(2, 'CAT D6 Bulldozer', 'Bulldozer', 'Powerful bulldozer designed for land clearing, road construction, soil levelling and site preparation.', './images/Plant hire/Bulldozer.png', 6500.00, 2, 'Available', '2026-12-18 14:05:59', '2026-12-18 14:32:54'),
+(3, 'JCB Backhoe Loader', 'Backhoe Loader', 'Multi-purpose construction machine suitable for digging, trenching, loading and material handling.', './images/Plant hire/heavy-excavator-digging-day-light.jpg', 3800.00, 4, 'Available', '2026-12-18 14:05:59', '2026-12-18 14:37:55'),
+(4, 'Bomag Road Roller', 'Road Roller', 'Compaction equipment used for compacting soil, gravel and asphalt during road construction.', './images/Plant hire/full-shot-man-construction-site.jpg', 4200.00, 2, 'Available', '2026-12-18 14:05:59', '2026-12-18 14:38:43'),
+(5, 'Tipper Truck 10 Ton', 'Tipper Truck', 'Heavy-duty tipper truck for transporting sand, gravel, soil, rubble and other construction materials.', './images/Plant hire/tipper-dump-truck-isolated.jpg', 3500.00, 5, 'Available', '2026-12-18 14:05:59', '2026-12-18 14:38:49');
 
 --
 -- Indexes for dumped tables
@@ -388,7 +417,7 @@ ALTER TABLE `projectimages`
 -- AUTO_INCREMENT for table `projects`
 --
 ALTER TABLE `projects`
-  MODIFY `ProjectID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `ProjectID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `projectservices`
@@ -418,7 +447,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `vehicles`
 --
 ALTER TABLE `vehicles`
-  MODIFY `VehicleID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `VehicleID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- Constraints for dumped tables

@@ -5,6 +5,18 @@ import { GetAllEntry } from "../Helper/helperFunctions.js"
 import HireImage from "../../images/Header images/close-up-seeder-attached-tractor-field.jpg"
 import "../css/ProjectCostGrid.css"
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000/api")
+    .replace(/\/api\/?$/, "");
+
+const getVehicleImageUrl = (imagePath) => {
+    if (typeof imagePath !== "string" || !imagePath) {
+        return "";
+    }
+
+    const imageName = imagePath.split(/[\\/]/).pop();
+    return imageName ? `${API_BASE_URL}/images/${encodeURIComponent(imageName)}` : "";
+};
+
 export default function PlantHirePage() {
     const navigate = useNavigate();
     const [allVehicles, setAllVehicles] = useState([]);
@@ -68,20 +80,20 @@ export default function PlantHirePage() {
                             <article
                                 className="project-cost-card"
                                 key={option.VehicleID}
-                                //onClick={() => navigate(option.link)}
+                                onClick={() => navigate("/contact")}
                                 role="button"
                                 tabIndex={0}
                                 onKeyDown={(e) => {
                                     if (e.key === "Enter" || e.key === " ") {
                                         e.preventDefault();
-                                        navigate("/");
+                                        navigate("/contact");
                                     }
                                 }}
                             >
 
                                 <div className="project-cost-image">
                                     <img
-                                        src={option.VehicleImage}
+                                        src={getVehicleImageUrl(option.VehicleImage)}
                                         alt={option.VehicleName}
                                     />
                                 </div>
@@ -92,7 +104,7 @@ export default function PlantHirePage() {
                                 </div>
 
                                 <div className="project-cost-link">
-                                    <span>Explore service</span>
+                                    <span>Contact us.</span>
                                     <span>→</span>
                                 </div>
                             </article>

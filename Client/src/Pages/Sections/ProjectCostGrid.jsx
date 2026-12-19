@@ -2,6 +2,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import "../../css/ProjectCostGrid.css";
+import "../../../images/steel-pipelines-cables-plant.jpg"
 
 const costOptions = [
     {
