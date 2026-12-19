@@ -4,23 +4,22 @@ Problem: During my time as an office administrator, I've noticed that many small
 
 Solution: The firm website can be used to advertize a variety of services and offers. This provides direct customer service to our clients and allows them to generate estimate requests based on bill of quantity (service requests).
 
-React + Express + MySQL authentication for the `adoption_portal` database.
+React + Express + MySQL authentication for the `zowa_civilworks` database.
 
 ## Setup
 
-1. Upload the database `adoption_portal.sql` in the file `.\FosterHomes\server\Database` to a database Portal like e.g MyPhpAdmin
+1. Upload the database `zowa_civilworks.sql` in the file `.\Zowa-contruction\Database` to a database Portal like e.g MyPhpAdmin
 2. The tables will be Upload
 
 `Server side`
 1. Open the server file and install npm 
-2. Type `npm install`
-3. Type `npm install multer`
-4. type `npm run dev`
+1.1. Type `npm install`
+1.2. type `npm run dev`
 
 `client side`
 1. Open the client file and install npm 
-2. Type `npm install`
-3. type `npm run dev`
+1.1 Type `npm install`
+1.2 type `npm run dev`
 
 
 Open http://localhost:5173.
