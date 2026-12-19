@@ -2,11 +2,14 @@ import React, { useState } from "react";
 import ArrowIcon from "../../components/ArrowIcon.jsx";
 import "../../app.css";
 import { addEntryRequest } from "../../Helper/helperFunctions.js";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function ContactForm() {
     const [formSent, setFormSent] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState("");
+
+    const navigate = useNavigate();
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -44,30 +47,6 @@ export default function ContactForm() {
 
     }
 
-
-
-    if (formSent) {
-        return (
-            <div className="form-success" role="status">
-
-                <span className="success-mark">✓</span>
-
-                <h3>Thank you for your enquiry.</h3>
-
-                <p>
-                    Your enquiry has been sent. We’ll be in touch soon.
-                </p>
-
-                <a
-                    className="text-link"
-                    href="mailto:hello@civitech.co.za"
-                >
-                    Email us directly <ArrowIcon />
-                </a>
-
-            </div>
-        );
-    }
 
     return (
         <form className="contact-form" onSubmit={handleSubmit}>
