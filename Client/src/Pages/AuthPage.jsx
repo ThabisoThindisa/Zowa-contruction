@@ -63,17 +63,40 @@ export default function AuthPage({ mode }) {
 
           <form className="auth-form" onSubmit={handleSubmit}>
             {isRegister && (
+              <>
               <label>
-                Full name
+                First name
                 <input
                   type="text"
-                  name="name"
-                  autoComplete="name"
+                  name="firstName"
+                  autoComplete="given-name"
                   maxLength="100"
-                  placeholder="Your name"
+                  placeholder="Your first name"
                   required
                 />
               </label>
+              <label>
+                Last name
+                <input
+                  type="text"
+                  name="lastName"
+                  autoComplete="family-name"
+                  maxLength="100"
+                  placeholder="Your last name"
+                  required
+                />
+              </label>
+              <label>
+                Phone number
+                <input
+                  type="tel"
+                  name="phone"
+                  autoComplete="tel"
+                  maxLength="20"
+                  placeholder="Your phone number"
+                />
+              </label>
+              </>
             )}
             <label>
               Email address

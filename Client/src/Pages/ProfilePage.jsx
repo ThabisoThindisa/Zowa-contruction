@@ -1,10 +1,54 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ArrowIcon from "../components/ArrowIcon.jsx";
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
 import ProfileImage from "../../images/Header images/landscape-puddle-water-grassy-field-with-dried-brown-trees-side.jpg"
+import { getUserId } from "../utils/auth.js";
+import { getEntryById } from "../Helper/helperFunctions.js";
+
 
 export default function ProfilePage() {
+  const userId = getUserId();
+  const [profileUser, setProfileUser] = useState(null);
+  const [loading, setLoading] = useState(Boolean(userId));
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!userId) {
+      setLoading(false);
+      return undefined;
+    }
+
+    let isCurrent = true;
+    const fetchUser = async () => {
+      setLoading(true);
+      setError("");
+
+      try {
+        const data = await getEntryById(userId, "users");
+        if (isCurrent) setProfileUser(data);
+      } catch (error) {
+        if (isCurrent) {
+          setError(error instanceof Error ? error.message : "Unable to load your profile.");
+        }
+      } finally {
+        if (isCurrent) setLoading(false);
+      }
+    };
+
+    fetchUser();
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [userId]);
+
+  const userName = profileUser
+    ? `${profileUser.u_first_name} ${profileUser.u_last_name}`.trim()
+    : "Zowa user";
+  const avatarInitial = profileUser?.u_first_name?.charAt(0).toUpperCase() || "Z";
+
+
   return (
     <>
       <PageHero
@@ -19,11 +63,28 @@ export default function ProfilePage() {
           <h2>Built around<br /><span>good work.</span></h2>
         </div>
         <div className="profile-card">
-          <span className="profile-avatar" aria-hidden="true">Z</span>
+          <span className="profile-avatar" aria-hidden="true">{avatarInitial}</span>
           <div>
-            <h3>Welcome to </h3>
-            <p>This profile page is a static overview. Get in touch with our team to learn more about our work.</p>
-            <Link className="text-link" to="/contact">Contact our team <ArrowIcon /></Link>
+            {loading ? (
+              <p role="status">Loading profile...</p>
+            ) : error ? (
+              <p role="alert">{error}</p>
+            ) : profileUser ? (
+              <>
+                <h3>Welcome {userName}</h3>
+                <p>Email: {profileUser.u_email}</p>
+                <p>Phone: {profileUser.u_phone || "Not provided"}</p>
+                <p>Role: {profileUser.u_role}</p>
+                <p>Account Status: {profileUser.u_account_status}</p>
+                <Link className="text-link" to="/contact">Contact our team <ArrowIcon /></Link>
+              </>
+            ) : (
+              <>
+                <h3>You’re not signed in.</h3>
+                <p>Sign in to view your account profile.</p>
+                <Link className="text-link" to="/login">Sign in <ArrowIcon /></Link>
+              </>
+            )}
           </div>
         </div>
       </section>

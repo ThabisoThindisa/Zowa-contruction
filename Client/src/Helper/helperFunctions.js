@@ -1,6 +1,5 @@
 //My api port
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
-
 //---------Take the api ------------
 export const GetAllEntry = async (urlName) => {
    try {
@@ -56,3 +55,34 @@ export const formatDateTime = (dateValue) => {
         timeZone: "Africa/Johannesburg"
     });
 };
+
+//---------------------test-----------------------
+export const getEntryById = async (EntryID,urlName) => {
+
+    if (!EntryID) {
+        throw new Error("User ID not found");
+    }
+
+    const token = window.localStorage.getItem("zowa-token");
+    if (!token) {
+        throw new Error("Please sign in to view your profile.");
+    }
+
+    const response = await fetch(API_URL + "/" + urlName + "/" + encodeURIComponent(EntryID),
+        {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(result.message || "Unable to load your profile.");
+    }
+
+    return result.data;
+};
+

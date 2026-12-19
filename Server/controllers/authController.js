@@ -7,16 +7,23 @@ const passwordByteLimit = 72;
 
 const initializeAuthTable = async () => {
   await pool.query(`
-    CREATE TABLE IF NOT EXISTS auth_users (
-      id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-      name VARCHAR(100) NOT NULL,
-      email VARCHAR(254) NOT NULL,
-      password_hash VARCHAR(255) NOT NULL,
-      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      PRIMARY KEY (id),
-      UNIQUE KEY unique_auth_users_email (email)
+    CREATE TABLE IF NOT EXISTS users (
+        user_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+        u_first_name VARCHAR(100) NOT NULL,
+        u_last_name VARCHAR(100) NOT NULL,
+        u_email VARCHAR(254) NOT NULL,
+        u_phone VARCHAR(20),
+        u_password_hash VARCHAR(255) NOT NULL,
+        u_role ENUM('admin', 'client', 'employee') NOT NULL DEFAULT 'client',
+        u_account_status ENUM('active', 'inactive', 'suspended') NOT NULL DEFAULT 'active',
+        u_created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        u_updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+        PRIMARY KEY (user_id),
+        UNIQUE KEY unique_users_email (u_email)
+
     ) ENGINE=InnoDB
-  `);
+`);
 };
 
 const createToken = (user) => jwt.sign(
@@ -26,12 +33,22 @@ const createToken = (user) => jwt.sign(
 );
 
 const register = async (req, res) => {
-  const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
+  const firstName = typeof req.body.firstName === "string" ? req.body.firstName.trim() : "";
+  const lastName = typeof req.body.lastName === "string" ? req.body.lastName.trim() : "";
   const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
+  const phone = typeof req.body.phone === "string" ? req.body.phone.trim() : "";
   const password = typeof req.body.password === "string" ? req.body.password : "";
 
-  if (!name || name.length > 100 || !emailPattern.test(email) || email.length > 254) {
-    return res.status(400).json({ message: "Enter a valid name and email address." });
+  if (
+    !firstName ||
+    firstName.length > 100 ||
+    !lastName ||
+    lastName.length > 100 ||
+    !emailPattern.test(email) ||
+    email.length > 254 ||
+    phone.length > 20
+  ) {
+    return res.status(400).json({ message: "Enter valid names, email, and phone details." });
   }
   if (Buffer.byteLength(password, "utf8") < 8 || Buffer.byteLength(password, "utf8") > passwordByteLimit) {
     return res.status(400).json({ message: "Password must be at least 8 characters and no more than 72 bytes." });
@@ -39,11 +56,19 @@ const register = async (req, res) => {
 
   try {
     const passwordHash = await bcrypt.hash(password, 12);
+
     const [result] = await pool.query(
-      "INSERT INTO auth_users (name, email, password_hash) VALUES (?, ?, ?)",
-      [name, email, passwordHash]
+      "INSERT INTO users (u_first_name, u_last_name, u_email, u_phone, u_password_hash) VALUES (?, ?, ?, ?, ?)",
+      [firstName, lastName, email, phone || null, passwordHash]
     );
-    const user = { id: result.insertId, name, email };
+    const user = {
+      id: result.insertId,
+      name: `${firstName} ${lastName}`,
+      firstName,
+      lastName,
+      email,
+      phone: phone || null
+    };
 
     return res.status(201).json({
       token: createToken(user),
@@ -68,7 +93,7 @@ const login = async (req, res) => {
 
   try {
     const [users] = await pool.query(
-      "SELECT id, name, email, password_hash FROM auth_users WHERE email = ? LIMIT 1",
+      "SELECT user_id AS id, CONCAT_WS(' ', u_first_name, u_last_name) AS name, u_email AS email, u_password_hash AS password_hash FROM users WHERE u_email = ? LIMIT 1",
       [email]
     );
     const user = users[0];
@@ -86,4 +111,44 @@ const login = async (req, res) => {
   }
 };
 
-module.exports = { initializeAuthTable, login, register };
+
+const GetIndividualUser = async (req, res) => {
+  const { userId } = req.params;
+
+  if (req.auth.userId !== userId) {
+    return res.status(403).json({
+      success: false,
+      message: "You can only view your own profile."
+    });
+  }
+
+  try {
+    const [rows] = await pool.query(
+      `SELECT user_id, u_first_name, u_last_name, u_email, u_phone,
+              u_role, u_account_status, u_created_at, u_updated_at
+       FROM users
+       WHERE user_id = ?`,
+      [userId]
+    );
+
+    if (rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found"
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      data: rows[0]
+    });
+  } catch (error) {
+    console.error("Profile retrieval failed:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to retrieve user"
+    });
+  }
+};
+
+module.exports = { initializeAuthTable, login, register,GetIndividualUser };
