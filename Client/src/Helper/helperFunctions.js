@@ -1,5 +1,6 @@
 //My api port
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
+
 //---------Take the api ------------
 export const GetAllEntry = async (urlName) => {
    try {
@@ -188,4 +189,28 @@ export const getUserInfo = (
     return () => {
         isCurrent = false;
     };
+};
+
+export const deleteRequest = async (RequestID,urlname) => {
+    try {
+        const response = await fetch(API_URL+"/"+ urlname +"/"+ RequestID,
+            {
+                method: "DELETE",
+                credentials: "include"
+            }
+        );
+
+        const data = await response.json();
+
+        if (data.success) {
+            setServiceRequests((prevRequests) =>
+                prevRequests.filter(
+                    (request) => request.RequestID !== RequestID
+                )
+            );
+        }
+
+    } catch (error) {
+        console.error("Error deleting request:", error);
+    }
 };

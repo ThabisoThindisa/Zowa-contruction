@@ -13,7 +13,7 @@ import ProfilePage from "./src/Pages/ProfilePage";
 import PlantHire from "./src/Pages/PlantHirePage";
 import PlantBOQ from "./src/Pages/PlantBOQ";
 import ServiceHire from "./src/Pages/ServiceHire"
-import MyBOQPage from "./src/Pages/MyBOQ"
+import MYServiceRequests from "./src/Pages/MYServiceRequests"
 
 function AppRoutes() {
     return (
@@ -29,7 +29,7 @@ function AppRoutes() {
                     <Route path="/Vehicles" element={<PlantHire />} />
                     <Route path="/Plant_Invoice" element={<PlantBOQ />} />
                     <Route path="/Service_Invoice" element={<ServiceHire />} />
-                    <Route path="/MyBOQ" element={<MyBOQPage />} />
+                    <Route path="/Service_Requests" element={<MYServiceRequests />} />
                     <Route path="/login" element={<AuthPage mode="login" />} />
                     <Route path="/register" element={<AuthPage mode="register" />} />
                     <Route path="*" element={<Navigate to="/welcome" replace />} />

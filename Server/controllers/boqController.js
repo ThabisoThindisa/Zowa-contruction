@@ -155,7 +155,7 @@ const GetAllBOQ_byID = async (req, res) => {
        FROM servicerequests AS sr
        LEFT JOIN services AS s ON s.service_id = sr.service_id
        WHERE sr.user_id = ?
-       ORDER BY sr.RequestID DESC`,
+       ORDER BY sr.RequestID ASC`,
       [userId]
     );
 

@@ -37,6 +37,7 @@ export default function ProjectGrid() {
 
     }, [])
 
+
     const locations = [
         "All Locations",
         ...new Set(allProjects.map(project => project.Location).filter(Boolean))

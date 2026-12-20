@@ -4,8 +4,9 @@ import ArrowIcon from "../components/ArrowIcon.jsx";
 import PageHero, { Eyebrow } from "../components/PageHero.jsx";
 import ProfileImage from "../../images/Header images/landscape-puddle-water-grassy-field-with-dried-brown-trees-side.jpg"
 import { getUserId } from "../utils/auth.js";
-import { getUserBOQ, getUserInfo } from "../Helper/helperFunctions.js";
+import { getUserInfo } from "../Helper/helperFunctions.js";
 import "../css/ProjectCostGrid.css";
+import RequestGrid from "./Sections/RequestGrid.jsx";
 
 
 export default function ProfilePage() {
@@ -15,22 +16,6 @@ export default function ProfilePage() {
   const [profileUser, setProfileUser] = useState(null);
   const [loading, setLoading] = useState(Boolean(userId));
   const [error, setError] = useState("");
-
-  //Retrive the  service Request
-  const [serviceRequests, setServiceRequests] = useState([]);
-  const [BOQloading, setBOQLoading] = useState(Boolean(userId));
-  const [BOQerror, setBOQError] = useState("");
-
-  //Get the requested user BOQ
-  useEffect(() => {
-    return getUserBOQ(
-      userId,
-      setServiceRequests,
-      setBOQLoading,
-      setBOQError
-    );
-  }, [userId]);
-
 
   //Retrieve the current user
   useEffect(() => {
@@ -86,63 +71,7 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      <section className="project-cost-section my-boq-section" aria-labelledby="my-boq-title">
-        <div className="project-cost-header">
-          <span className="section-eyebrow">YOUR ACCOUNT</span>
-          <h2 id="my-boq-title">Service Requests</h2>
-          <p>View the details and current status of requests submitted to Zowa.</p>
-        </div>
-        {BOQloading ? (
-          <div className="my-boq-state" role="status">Loading your service requests...</div>
-        ) : BOQerror ? (
-          <div className="my-boq-state my-boq-state--error" role="alert">{BOQerror}</div>
-        ) : !userId ? (
-          <div className="my-boq-state">
-            <p>Sign in to view your service requests.</p>
-            <Link className="my-boq-action" to="/login">Sign in</Link>
-          </div>
-        ) : serviceRequests.length === 0 ? (
-          <div className="my-boq-state">
-            <p>You haven't submitted any service requests yet.</p>
-            <Link className="my-boq-action" to="/Service_Invoice">Create a request</Link>
-          </div>
-        ) : (
-          <div className="project-cost-grid">
-            {serviceRequests.map((request) => (
-              <article className="project-cost-card my-boq-card" key={request.RequestID}>
-                <div className="my-boq-card-heading">
-                  <div>
-                    <span className="my-boq-card-eyebrow">Request #{request.RequestID}</span>
-                    <h3>{request.RequestTitle || "Service request"}</h3>
-                  </div>
-                  <span className="my-boq-status">{request.RequestStatus || "Pending"}</span>
-                </div>
-                <dl className="my-boq-details">
-                  <div>
-                    <dt>Service</dt>
-                    <dd>{request.service_name || `Service ${request.service_id}`}</dd>
-                  </div>
-                  <div>
-                    <dt>Location</dt>
-                    <dd>{request.RequestLocation || "Not specified"}</dd>
-                  </div>
-                  {request.service_category && (
-                    <div>
-                      <dt>Category</dt>
-                      <dd>{request.service_category}</dd>
-                    </div>
-                  )}
-                </dl>
-                {(request.RequestDescription || request.service_description) && (
-                  <p className="my-boq-description">
-                    {request.RequestDescription || request.service_description}
-                  </p>
-                )}
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
+      <RequestGrid />
     </>
   );
 }
