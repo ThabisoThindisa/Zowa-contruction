@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 20, 2026 at 01:09 AM
+-- Generation Time: Dec 20, 2026 at 04:23 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.1.25
 
@@ -36,6 +36,23 @@ CREATE TABLE `boqs` (
   `BOQStatus` varchar(50) DEFAULT 'Draft',
   `CreatedAt` datetime DEFAULT current_timestamp(),
   `UpdatedAt` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `boq_items`
+--
+
+CREATE TABLE `boq_items` (
+  `BOQItemID` int(11) NOT NULL,
+  `BOQID` int(11) NOT NULL,
+  `ItemDescription` varchar(255) NOT NULL,
+  `Unit` varchar(50) NOT NULL,
+  `Quantity` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `Rate` decimal(18,2) NOT NULL DEFAULT 0.00,
+  `Amount` decimal(19,2) GENERATED ALWAYS AS (`Quantity` * `Rate`) STORED,
+  `CreatedAt` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -173,8 +190,7 @@ INSERT INTO `queries` (`query_id`, `user_name`, `user_email`, `query_subject`, `
 (4, 'aaa', 'ss@gmail.com', 'eee', 'ww', 'Pending', '2026-12-19 17:49:10'),
 (5, 'aeee', 'ttt@gmail', 'sss', 'rrr', 'Pending', '2026-12-19 17:51:08'),
 (6, 'eee', 'gdfsh@gmail', 'dsydgsu', 'wwqwq', 'Pending', '2026-12-19 17:51:44'),
-(7, 'sss', 'sdsd@sghgdsd', 'dsdsds', 'wqwqw', 'Pending', '2026-12-19 17:52:52'),
-(8, 'Test 11', 'test@gmail', 'sdsdsdsd', 'wwewewrgr', 'Pending', '2026-12-19 21:57:08');
+(7, 'sss', 'sdsd@sghgdsd', 'dsdsds', 'wqwqw', 'Pending', '2026-12-19 17:52:52');
 
 -- --------------------------------------------------------
 
@@ -292,6 +308,13 @@ ALTER TABLE `boqs`
   ADD KEY `idx_boq_project` (`ProjectID`);
 
 --
+-- Indexes for table `boq_items`
+--
+ALTER TABLE `boq_items`
+  ADD PRIMARY KEY (`BOQItemID`),
+  ADD KEY `idx_boq_items_boq` (`BOQID`);
+
+--
 -- Indexes for table `heavyvehiclerequests`
 --
 ALTER TABLE `heavyvehiclerequests`
@@ -376,6 +399,12 @@ ALTER TABLE `boqs`
   MODIFY `BOQID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `boq_items`
+--
+ALTER TABLE `boq_items`
+  MODIFY `BOQItemID` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `heavyvehiclerequests`
 --
 ALTER TABLE `heavyvehiclerequests`
@@ -415,7 +444,7 @@ ALTER TABLE `queries`
 -- AUTO_INCREMENT for table `servicerequests`
 --
 ALTER TABLE `servicerequests`
-  MODIFY `RequestID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `RequestID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `services`
@@ -445,6 +474,12 @@ ALTER TABLE `vehicles`
 ALTER TABLE `boqs`
   ADD CONSTRAINT `fk_boq_project` FOREIGN KEY (`ProjectID`) REFERENCES `projects` (`ProjectID`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_boq_user` FOREIGN KEY (`CreatedBy`) REFERENCES `users` (`user_id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+--
+-- Constraints for table `boq_items`
+--
+ALTER TABLE `boq_items`
+  ADD CONSTRAINT `fk_boq_items_boq` FOREIGN KEY (`BOQID`) REFERENCES `boqs` (`BOQID`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `heavyvehiclerequests`

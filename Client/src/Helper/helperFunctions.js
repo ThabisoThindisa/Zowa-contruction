@@ -191,26 +191,30 @@ export const getUserInfo = (
     };
 };
 
-export const deleteRequest = async (RequestID,urlname) => {
-    try {
-        const response = await fetch(API_URL+"/"+ urlname +"/"+ RequestID,
-            {
-                method: "DELETE",
-                credentials: "include"
-            }
-        );
-
-        const data = await response.json();
-
-        if (data.success) {
-            setServiceRequests((prevRequests) =>
-                prevRequests.filter(
-                    (request) => request.RequestID !== RequestID
-                )
-            );
-        }
-
-    } catch (error) {
-        console.error("Error deleting request:", error);
+export const deleteRequest = async (requestId) => {
+    if (!Number.isInteger(Number(requestId)) || Number(requestId) <= 0) {
+        throw new Error("Invalid service request ID.");
     }
+
+    const token = window.localStorage.getItem("zowa-token");
+    if (!token) {
+        throw new Error("Please sign in before deleting a service request.");
+    }
+
+    const response = await fetch(
+        `${API_URL}/servicerequests/${encodeURIComponent(requestId)}`,
+        {
+            method: "DELETE",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok || data.success !== true) {
+        throw new Error(data.message || "Unable to delete this service request.");
+    }
+
+    return data;
 };

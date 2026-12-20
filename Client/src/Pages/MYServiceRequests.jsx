@@ -4,7 +4,7 @@ import ProfileImage from "../../images/Header images/black-businessman-using-com
 import "../css/ProjectCostGrid.css";
 import RequestGrid from "./Sections/RequestGrid.jsx";
 
-export default function MYServiceRequests() {
+export default function MyServiceRequests() {
     return (
         <>
             <PageHero

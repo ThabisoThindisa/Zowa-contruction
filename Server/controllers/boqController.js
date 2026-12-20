@@ -1,138 +1,113 @@
 const { pool } = require("../config/db");
 
 const AddServiceRequest = async (req, res) => {
-
     let connection;
+    let transactionStarted = false;
+    const userId = req.auth?.userId;
+    const {
+        ProjectID,
+        RequestTitle,
+        RequestDescription,
+        RequestLocation,
+        RequestDate,
+        services
+    } = req.body || {};
+
+    const title = typeof RequestTitle === "string" ? RequestTitle.trim() : "";
+    const description = typeof RequestDescription === "string" ? RequestDescription.trim() : "";
+    const location = typeof RequestLocation === "string" ? RequestLocation.trim() : "";
+
+    if (
+        !userId ||
+        !title ||
+        title.length > 200 ||
+        !description ||
+        !location ||
+        location.length > 255 ||
+        !Array.isArray(services) ||
+        services.length === 0
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: "Please provide a valid title, description, location, and at least one service."
+        });
+    }
+
+    const serviceIds = services.map((service) => Number(service && service.service_id));
+    if (
+        serviceIds.some((id) => !Number.isInteger(id) || id <= 0) ||
+        new Set(serviceIds).size !== serviceIds.length
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: "Select a valid service for each row and remove duplicate services."
+        });
+    }
 
     try {
+        connection = await pool.getConnection();
+        await connection.beginTransaction();
+        transactionStarted = true;
 
-        const {
-            ProjectID,
-            RequestTitle,
-            RequestDescription,
-            RequestLocation,
-            RequestDate,
-            services
-        } = req.body;
-
-        const user_id = req.user.user_id;
-
-        // Validate required fields
-        if (
-            !user_id ||
-            !RequestTitle ||
-            !RequestDescription ||
-            !RequestLocation ||
-            !Array.isArray(services) ||
-            services.length === 0
-        ) {
-            return res.status(400).json({
-                success: false,
-                message: "Please provide all required information."
-            });
-        }
-
-        // Validate service IDs
-        const serviceIds = services.map(
-            service => Number(service.service_id)
+        const [activeServices] = await connection.query(
+            "SELECT service_id FROM services WHERE service_status = 'Active' AND service_id IN (?)",
+            [serviceIds]
         );
 
-        if (
-            serviceIds.some(id => !Number.isInteger(id) || id <= 0) ||
-            new Set(serviceIds).size !== serviceIds.length
-        ) {
+        if (activeServices.length !== serviceIds.length) {
+            await connection.rollback();
+            transactionStarted = false;
             return res.status(400).json({
                 success: false,
-                message: "Invalid or duplicate services selected."
+                message: "One or more selected services are unavailable."
             });
         }
 
-        connection = await pool.getConnection();
-
-        try {
-
-            await connection.beginTransaction();
-
-            // 1. Validate services
-            const [validServices] = await connection.query(
-                "SELECT service_id FROM services " +
-                "WHERE service_status = 'Active' " +
-                "AND service_id IN (?)",
-                [serviceIds]
-            );
-
-            if (validServices.length !== serviceIds.length) {
-                throw new Error(
-                    "One or more services are invalid or inactive."
-                );
-            }
-
-            // 2. Insert service request
-            const Request_sql =
-                "INSERT INTO servicerequests " +
-                "(user_id, ProjectID, RequestTitle, RequestDescription, RequestLocation, RequestDate, RequestStatus) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?)";
-
-            const [requestResult] = await connection.query(
-                Request_sql,
+        const requestIds = [];
+        for (const serviceId of serviceIds) {
+            const [result] = await connection.query(
+                `INSERT INTO servicerequests
+                    (user_id, service_id, ProjectID, RequestTitle, RequestDescription,
+                     RequestLocation, RequestDate, RequestStatus)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
                 [
-                    user_id,
+                    userId,
+                    serviceId,
                     ProjectID || null,
-                    RequestTitle,
-                    RequestDescription,
-                    RequestLocation,
+                    title,
+                    description,
+                    location,
                     RequestDate || new Date(),
                     "Pending"
                 ]
             );
-
-            const requestId = requestResult.insertId;
-
-            // 3. Insert selected services
-            const service_sql =
-                "INSERT INTO servicerequest_items " +
-                "(RequestID, service_id) " +
-                "VALUES (?, ?)";
-
-            for (const serviceId of serviceIds) {
-
-                await connection.query(
-                    service_sql,
-                    [requestId, serviceId]
-                );
-
-            }
-
-            // 4. Commit transaction
-            await connection.commit();
-
-            return res.status(201).json({
-                success: true,
-                message: "Service request submitted successfully.",
-                RequestID: requestId
-            });
-
-        } catch (error) {
-
-            await connection.rollback();
-            throw error;
-
-        } finally {
-
-            connection.release();
-
+            requestIds.push(result.insertId);
         }
 
+        await connection.commit();
+        transactionStarted = false;
+
+        return res.status(201).json({
+            success: true,
+            message: "Service request submitted successfully.",
+            RequestID: requestIds[0],
+            RequestIDs: requestIds
+        });
     } catch (error) {
-
+        if (connection && transactionStarted) {
+            try {
+                await connection.rollback();
+            } catch (rollbackError) {
+                console.error("Service request rollback failed:", rollbackError);
+            }
+        }
         console.error("Service request error:", error);
-
         return res.status(500).json({
             success: false,
-            message: "Failed to submit service request.",
-            error: error.message
+            message: "Failed to submit service request."
         });
-
+    } finally {
+        if (connection) connection.release();
     }
 };
 

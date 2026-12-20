@@ -10,10 +10,10 @@ import Projects from "./src/Pages/ProjectGrid"
 import Contact from "./src/Pages/ContactPage";
 import AuthPage from "./src/Pages/AuthPage";
 import ProfilePage from "./src/Pages/ProfilePage";
-import PlantHire from "./src/Pages/PlantHirePage";
+import PlantHire from "./src/Pages/PlantDisplayPage";
 import PlantBOQ from "./src/Pages/PlantBOQ";
-import ServiceHire from "./src/Pages/ServiceHire"
-import MYServiceRequests from "./src/Pages/MYServiceRequests"
+import ServiceHire from "./src/Pages/ServiceHire";
+import MyServiceRequests from "./src/Pages/MYServiceRequests";
 
 function AppRoutes() {
     return (
@@ -29,7 +29,7 @@ function AppRoutes() {
                     <Route path="/Vehicles" element={<PlantHire />} />
                     <Route path="/Plant_Invoice" element={<PlantBOQ />} />
                     <Route path="/Service_Invoice" element={<ServiceHire />} />
-                    <Route path="/Service_Requests" element={<MYServiceRequests />} />
+                    <Route path="/Service_Requests" element={<MyServiceRequests />} />
                     <Route path="/login" element={<AuthPage mode="login" />} />
                     <Route path="/register" element={<AuthPage mode="register" />} />
                     <Route path="*" element={<Navigate to="/welcome" replace />} />

@@ -10,6 +10,7 @@ import InvoiceForm from "./Sections/invoices/InvoiceForm.jsx";
 import BOQItemsTable from "./Sections/invoices/BOQItemsTable.jsx";
 import BOQSummary from "./Sections/invoices/BOQSummary.jsx";
 import InvoiceNotes from "./Sections/invoices/InvoiceNotes.jsx";
+import { AddEntry } from "../Helper/helperFunctions.js";
 
 // Import BOQ functions
 import {
@@ -34,6 +35,10 @@ export default function PlantBOQ() {
         notes: ""
     });
 
+
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState("");
+    const [submitSuccess, setSubmitSuccess] = useState("");
 
     // Update form fields
     const updateForm = (e) => {
@@ -73,54 +78,50 @@ export default function PlantBOQ() {
     const { subtotal, vat, grandTotal } =
         calculateBOQTotals(items, form.vatRate);
 
-    // SUBMIT BOQ
-
-
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setSubmitError("");
+        setSubmitSuccess("");
 
-        const boqData = {
-            ...form,
-            items,
-            subtotal,
-            vat,
-            grandTotal
+        if (
+            !items.length ||
+            items.some((item) =>
+                !item.VehicleID ||
+                !Number.isInteger(Number(item.VehicleQuantity)) ||
+                Number(item.VehicleQuantity) <= 0 ||
+                !Number.isInteger(Number(item.unit)) ||
+                Number(item.unit) <= 0 ||
+                !Number.isFinite(Number(item.RatePerDay)) ||
+                Number(item.RatePerDay) < 0
+            )
+        ) {
+            setSubmitError("Select a vehicle and enter a valid quantity, hire duration, and daily rate for every row.");
+            return;
+        }
+
+        const requestData = {
+            projectName: form.projectName.trim(),
+            projectLocation: form.projectLocation.trim(),
+            requiredStartDate: form.boqDate,
+            requiredEndDate: form.boqEndDate,
+            notes: form.notes.trim(),
+            items: items.map((item) => ({
+                VehicleID: Number(item.VehicleID),
+                VehicleDescription: item.VehicleDescription,
+                Quantity: Number(item.VehicleQuantity),
+                RatePerDay: Number(item.RatePerDay),
+                RentalDays: Number(item.unit)
+            }))
         };
 
-        console.log("BOQ Data:", boqData);
-
-        alert("BOQ form prepared successfully!");
-    };
-
-    const handleSubmitForm = async (e) => {
-        e.preventDefault();
-
         try {
-            const response = await fetch(
-                "http://localhost:4000/api/AddBOQ",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    credentials: "include",
-                    body: JSON.stringify(formData)
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Failed to save project");
-            }
-
-            alert("Project successfully added!");
-
-            console.log(data);
-
+            setIsSubmitting(true);
+            const result = await AddEntry(requestData, "heavyvehiclerequests");
+            setSubmitSuccess(result.message || "Plant hire request submitted successfully.");
         } catch (error) {
-            console.error("Error:", error);
-            alert(error.message);
+            setSubmitError(error instanceof Error ? error.message : "Failed to submit plant hire request.");
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -182,12 +183,14 @@ export default function PlantBOQ() {
                         updateForm={updateForm}
                     />
 
+                    {submitError && <p className="error-message" role="alert">{submitError}</p>}
+                    {submitSuccess && <p className="success-message" role="status">{submitSuccess}</p>}
 
                     {/* Submit */}
                     <div className="boq-actions">
 
-                        <button type="submit">
-                            Generate BOQ
+                        <button type="submit" disabled={isSubmitting}>
+                            {isSubmitting ? "Submitting..." : "Submit Plant Hire Request"}
                         </button>
 
                     </div>

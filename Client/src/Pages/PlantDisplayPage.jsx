@@ -17,7 +17,8 @@ const getVehicleImageUrl = (imagePath) => {
     return imageName ? `${API_BASE_URL}/images/${encodeURIComponent(imageName)}` : "";
 };
 
-export default function PlantHirePage() {
+export default function PlantDisplayPage
+    () {
     const navigate = useNavigate();
     const [allVehicles, setAllVehicles] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -43,6 +44,8 @@ export default function PlantHirePage() {
 
         fetchVehicles();
     }, []);
+
+
 
     return (
         <>

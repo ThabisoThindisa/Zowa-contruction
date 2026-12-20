@@ -1,7 +1,8 @@
 import { getUserId } from "../../utils/auth.js";
 import { getUserBOQ, deleteRequest } from "../../Helper/helperFunctions.js";
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import "../../css/profileGrid.css";
 
 export default function RequestGrid() {
 
@@ -12,6 +13,8 @@ export default function RequestGrid() {
     const [serviceRequests, setServiceRequests] = useState([]);
     const [BOQloading, setBOQLoading] = useState(Boolean(userId));
     const [BOQerror, setBOQError] = useState("");
+    const [deleteError, setDeleteError] = useState("");
+    const [deletingRequestId, setDeletingRequestId] = useState(null);
 
     //Get the requested user BOQ
     useEffect(() => {
@@ -23,8 +26,21 @@ export default function RequestGrid() {
         );
     }, [userId]);
 
-
-    const navigate = useNavigate();
+    //------------Hadle deleting individual request
+    const handleDelete = async (requestId) => {
+        setDeleteError("");
+        setDeletingRequestId(requestId);
+        try {
+            await deleteRequest(requestId);
+            setServiceRequests((requests) =>
+                requests.filter((request) => String(request.RequestID) !== String(requestId))
+            );
+        } catch (error) {
+            setDeleteError(error instanceof Error ? error.message : "Unable to delete this request.");
+        } finally {
+            setDeletingRequestId(null);
+        }
+    };
 
     return (
         <section className="project-cost-section my-boq-section" aria-labelledby="my-boq-title">
@@ -33,6 +49,7 @@ export default function RequestGrid() {
                 <h2 id="my-boq-title">Service Requests</h2>
                 <p>View the details and current status of requests submitted to Zowa.</p>
             </div>
+            {deleteError && <div className="my-boq-state my-boq-state--error" role="alert">{deleteError}</div>}
 
             {BOQloading ? (
                 <div className="my-boq-state" role="status">Loading your service requests...</div>
@@ -55,7 +72,7 @@ export default function RequestGrid() {
                             <div className="my-boq-card-heading">
                                 <div>
                                     <span className="my-boq-card-eyebrow">Request #{request.RequestID}</span>
-                                    <h3>{request.RequestTitle || "Service request"}</h3>
+                                    <h3>Service Type: {request.RequestTitle || "Service request"}</h3>
                                 </div>
                                 <span className="my-boq-status">{request.RequestStatus || "Pending"}</span>
                             </div>
@@ -80,17 +97,14 @@ export default function RequestGrid() {
                                     {request.RequestDescription || request.service_description}
                                 </p>
                             )}
-                            <button type="button" style={{
-                                backgroundColor: "#35566f",
-                                maxWidth: "200px",
-                                width: "100%",
-                                color: "white",
-                                border: "none",
-                                padding: "10px 20px",
-                                borderRadius: "5px",
-                                cursor: "pointer"
-                            }} onClick={() => navigate("/projects")}>
-                                Delete
+
+                            <button
+                                className="delete-request-button"
+                                type="button"
+                                onClick={() => handleDelete(request.RequestID)}
+                                disabled={deletingRequestId === request.RequestID}
+                            >
+                                {deletingRequestId === request.RequestID ? "Deleting..." : "Delete request"}
                             </button>
                         </article>
                     ))}
