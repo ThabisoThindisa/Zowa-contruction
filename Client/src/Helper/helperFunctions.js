@@ -86,3 +86,106 @@ export const getEntryById = async (EntryID,urlName) => {
     return result.data;
 };
 
+export const AddEntry = async (DataObject, urlName) => {
+    const token = window.localStorage.getItem("zowa-token");
+    if (!token) {
+        throw new Error("Please sign in before submitting a service request.");
+    }
+
+    const path = urlName.startsWith("/") ? urlName : `/${urlName}`;
+    const response = await fetch(`${API_URL}${path}`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(DataObject)
+    });
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(data.message || "Failed to save entry.");
+    }
+
+    return data;
+};
+
+
+export const getUserBOQ = (
+    userId,
+    setServiceRequests,
+    setBOQLoading,
+    setBOQError
+) => {
+    if (!userId) {
+        setBOQLoading(false);
+        return;
+    }
+    setBOQLoading(true);
+    setBOQError("");
+
+    let isCurrent = true;
+    const fetchUserBOQ = async () => {
+        try {
+            const userBOQs = await getEntryById(userId, "boq");
+
+            if (!Array.isArray(userBOQs)) {
+                throw new Error("Service requests response was not a list.");
+            }
+
+            if (isCurrent) setServiceRequests(userBOQs);
+        } catch (error) {
+            if (isCurrent) {
+                setBOQError(
+                    error instanceof Error
+                        ? error.message
+                        : "Unable to load your service requests."
+                );
+            }
+        } finally {
+            if (isCurrent) setBOQLoading(false);
+        }
+    };
+
+    fetchUserBOQ();
+    return () => {
+        isCurrent = false;
+    };
+};
+
+
+//-----------Get the user infor who is logged in---------------
+export const getUserInfo = (
+    userId,
+    setProfileUser,
+    setLoading,
+    setError
+) => {
+    if (!userId) {
+        setLoading(false);
+        return undefined;
+    }
+
+    let isCurrent = true;
+    const fetchUser = async () => {
+        setLoading(true);
+        setError("");
+
+        try {
+            const data = await getEntryById(userId, "users");
+            if (isCurrent) setProfileUser(data);
+        } catch (error) {
+            if (isCurrent) {
+                setError(error instanceof Error ? error.message : "Unable to load your profile.");
+            }
+        } finally {
+            if (isCurrent) setLoading(false);
+        }
+    };
+
+    fetchUser();
+
+    return () => {
+        isCurrent = false;
+    };
+};

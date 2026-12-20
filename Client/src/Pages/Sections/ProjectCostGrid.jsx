@@ -24,7 +24,7 @@ const costOptions = [
         title: "My BOQ (Bill of Quantities)",
         description: "View, manage and update your saved Bills of Quantities.",
         icon: "📁",
-        link: "/boq/my-boqs"
+        link: "/MyBOQ"
     },
     {
         id: 4,

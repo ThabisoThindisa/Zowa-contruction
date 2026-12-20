@@ -118,6 +118,7 @@ export default function StructuralLayout() {
     "/Project_Cost": "BOQ & Cost Estimation",
     "/projects": "Our projects",
     "/Plant_Invoice": "Plant_Invoice",
+    "/MyBOQ": "My BOQ",
     "/Service_Invoice": "Service_invoice",
     "/Vehicles": "Plant and Machinery hire",
     "/contact": "Contact",

@@ -4,36 +4,28 @@ import "../css/Invoice.css";
 
 import PageHero from "../components/PageHero.jsx";
 import ServiceImage from "../../images/Header images/african-american-manager-examines-company-strategy-with-her-staff.jpg";
-
-// Import BOQ sections
-import InvoiceForm from "./Sections/invoices/InvoiceForm.jsx";
-import BOQItemsTable from "./Sections/invoices/BOQItemsTable.jsx";
-import BOQSummary from "./Sections/invoices/BOQSummary.jsx";
-import InvoiceNotes from "./Sections/invoices/InvoiceNotes.jsx";
 import ServiceTable from "./Sections/ServiceTable.jsx"
+import { AddEntry } from "../Helper/helperFunctions.js"
 
 // Import BOQ functions
 import {
     createBOQItem,
     updateBOQItem,
-    removeBOQItem,
-    calculateBOQTotals
+    removeBOQItem
 } from "../Helper/invoiceFunctions.js";
 
 
 export default function InvoicePage() {
 
     const [form, setForm] = useState({
-        companyName: "",
-        contactNumber: "",
-        email: "",
-        projectName: "",
-        projectLocation: "",
-        boqDate: new Date().toISOString().split("T")[0],
-        boqEndDate: "",
-        vatRate: 15,
-        notes: ""
+        RequestTitle: "",
+        RequestDescription: "",
+        RequestLocation: "",
+        RequestDate: new Date().toISOString().split("T")[0]
     });
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState("");
+    const [submitSuccess, setSubmitSuccess] = useState("");
 
 
     // Update form fields
@@ -71,63 +63,36 @@ export default function InvoicePage() {
         );
     };
 
-    const { subtotal, vat, grandTotal } =
-        calculateBOQTotals(items, form.vatRate);
 
-    // SUBMIT BOQ
-
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
-        const boqData = {
-            ...form,
-            items,
-            subtotal,
-            vat,
-            grandTotal
-        };
-
-        console.log("BOQ Data:", boqData);
-
-        alert("BOQ form prepared successfully!");
-    };
 
     const handleSubmitForm = async (e) => {
         e.preventDefault();
+        setSubmitError("");
+        setSubmitSuccess("");
+
+        if (!items.length || items.some((item) => !item.service_id)) {
+            setSubmitError("Add at least one service and select a service for every row.");
+            return;
+        }
+
+        const requestData = {
+            ...form,
+            services: items.map(({ service_id }) => ({ service_id }))
+        };
 
         try {
-            const response = await fetch(
-                "http://localhost:4000/api/AddBOQ",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    credentials: "include",
-                    body: JSON.stringify(formData)
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Failed to save project");
-            }
-
-            alert("Project successfully added!");
-
-            console.log(data);
-
+            setIsSubmitting(true);
+            const result = await AddEntry(requestData, "servicerequests");
+            setSubmitSuccess(result.message || "Service request submitted successfully.");
         } catch (error) {
-            console.error("Error:", error);
-            alert(error.message);
+            setSubmitError(error instanceof Error ? error.message : "Failed to submit service request.");
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
     return (
         <>
-
             <PageHero
                 eyebrow="Request Service Hire"
                 title={<>Request Professional Services.</>}
@@ -138,7 +103,7 @@ export default function InvoicePage() {
 
             <div className="boq-container">
 
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmitForm}>
 
                     <div className="boq-header">
 
@@ -150,13 +115,43 @@ export default function InvoicePage() {
 
                     </div>
 
-
                     {/* Client Information */}
-                    <InvoiceForm
-                        form={form}
-                        updateForm={updateForm}
-                    />
+                    <section className="boq-section">
+                        <h3>1. Client Information</h3>
 
+                        <div className="boq-grid">
+
+                            <input
+                                type="text"
+                                name="RequestTitle"
+                                placeholder="Request Title"
+                                value={form.RequestTitle}
+                                onChange={updateForm}
+                                required
+                            />
+
+                            <input
+                                type="text"
+                                name="RequestLocation"
+                                placeholder="Request Location"
+                                value={form.RequestLocation}
+                                onChange={updateForm}
+                                required
+                            />
+
+                            <label>
+                                BOQ Start Date
+                                <input
+                                    type="date"
+                                    name="RequestDate"
+                                    value={form.RequestDate}
+                                    onChange={updateForm}
+                                    required
+                                />
+                            </label>
+
+                        </div>
+                    </section>
 
                     {/* BOQ Items */}
                     <ServiceTable
@@ -171,24 +166,23 @@ export default function InvoicePage() {
                         <h3>3. Additional Notes</h3>
 
                         <textarea
-                            name="notes"
-                            placeholder="Enter additional requirements, hire conditions or project notes..."
-                            value={form.notes}
+                            name="RequestDescription"
+                            placeholder="Enter more iformation on your project..."
+                            value={form.RequestDescription}
                             onChange={updateForm}
                             rows="4"
-                            items={items}
-                            updateItem={updateItem}
-                            addItem={addItem}
-                            removeItem={removeItem}
+                            required
                         />
                     </section>
 
+                    {submitError && <p className="error-message" role="alert">{submitError}</p>}
+                    {submitSuccess && <p role="status">{submitSuccess}</p>}
 
                     {/* Submit */}
                     <div className="boq-actions">
 
-                        <button type="submit">
-                            Generate BOQ
+                        <button type="submit" disabled={isSubmitting}>
+                            {isSubmitting ? "Submitting..." : "Submit Service Request"}
                         </button>
 
                     </div>

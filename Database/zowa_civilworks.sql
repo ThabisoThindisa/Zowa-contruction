@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 19, 2026 at 09:35 AM
+-- Generation Time: Dec 20, 2026 at 01:09 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.1.25
 
@@ -20,43 +20,6 @@ SET time_zone = "+00:00";
 --
 -- Database: `zowa_civilworks`
 --
-
--- --------------------------------------------------------
-
---
--- Table structure for table `auth_users`
---
-
-CREATE TABLE `auth_users` (
-  `id` bigint(20) UNSIGNED NOT NULL,
-  `name` varchar(100) NOT NULL,
-  `email` varchar(254) NOT NULL,
-  `password_hash` varchar(255) NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `auth_users`
---
-
-INSERT INTO `auth_users` (`id`, `name`, `email`, `password_hash`, `created_at`) VALUES
-(1, 'Admin', 'admin@zowa.co.za', '$2b$12$i0nIdz/Jy.mi1IWZAevVse934iHB91t1cPiNwAWAbSt2eh7P7CFuW', '2026-12-17 16:09:45');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `boqitems`
---
-
-CREATE TABLE `boqitems` (
-  `BOQItemID` int(11) NOT NULL,
-  `BOQID` int(11) NOT NULL,
-  `ItemDescription` varchar(255) NOT NULL,
-  `Unit` varchar(50) DEFAULT NULL,
-  `Quantity` decimal(18,2) NOT NULL,
-  `UnitPrice` decimal(18,2) NOT NULL,
-  `TotalPrice` decimal(37,2) GENERATED ALWAYS AS (`Quantity` * `UnitPrice`) STORED
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -186,6 +149,36 @@ CREATE TABLE `projectservices` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `queries`
+--
+
+CREATE TABLE `queries` (
+  `query_id` int(11) NOT NULL,
+  `user_name` varchar(100) NOT NULL,
+  `user_email` varchar(150) NOT NULL,
+  `query_subject` varchar(200) NOT NULL,
+  `query_message` text NOT NULL,
+  `query_status` enum('Pending','In Progress','Resolved') DEFAULT 'Pending',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `queries`
+--
+
+INSERT INTO `queries` (`query_id`, `user_name`, `user_email`, `query_subject`, `query_message`, `query_status`, `created_at`) VALUES
+(1, 'Thabiso', 'zowa@gmail.com', 'Test ', 'Test 1', 'Pending', '2026-12-19 17:41:16'),
+(2, 'Thabiso Thindisa', 'thabiso@gmail.com', 'thabiso', 'thabiso', 'Pending', '2026-12-19 17:45:57'),
+(3, 'aa', 'a@gmail.com', 'sss', 'sss', 'Pending', '2026-12-19 17:48:39'),
+(4, 'aaa', 'ss@gmail.com', 'eee', 'ww', 'Pending', '2026-12-19 17:49:10'),
+(5, 'aeee', 'ttt@gmail', 'sss', 'rrr', 'Pending', '2026-12-19 17:51:08'),
+(6, 'eee', 'gdfsh@gmail', 'dsydgsu', 'wwqwq', 'Pending', '2026-12-19 17:51:44'),
+(7, 'sss', 'sdsd@sghgdsd', 'dsdsds', 'wqwqw', 'Pending', '2026-12-19 17:52:52'),
+(8, 'Test 11', 'test@gmail', 'sdsdsdsd', 'wwewewrgr', 'Pending', '2026-12-19 21:57:08');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `servicerequests`
 --
 
@@ -249,6 +242,13 @@ CREATE TABLE `users` (
   `u_updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`user_id`, `u_first_name`, `u_last_name`, `u_email`, `u_phone`, `u_password_hash`, `u_role`, `u_account_status`, `u_created_at`, `u_updated_at`) VALUES
+(3, 'will', 'moya', 'thindisa@gmail.com', '0712345678', '$2b$12$5T.p5SeywRxNXCS5Ntvd2.A7fU27fiA38VrMRnfOsmq6CmxXHPO3O', 'customer', 'active', '2026-12-19 22:30:15', '2026-12-19 22:30:15');
+
 -- --------------------------------------------------------
 
 --
@@ -282,20 +282,6 @@ INSERT INTO `vehicles` (`VehicleID`, `VehicleName`, `VehicleType`, `VehicleDescr
 --
 -- Indexes for dumped tables
 --
-
---
--- Indexes for table `auth_users`
---
-ALTER TABLE `auth_users`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `unique_auth_users_email` (`email`);
-
---
--- Indexes for table `boqitems`
---
-ALTER TABLE `boqitems`
-  ADD PRIMARY KEY (`BOQItemID`),
-  ADD KEY `idx_boqitems_boq` (`BOQID`);
 
 --
 -- Indexes for table `boqs`
@@ -345,6 +331,12 @@ ALTER TABLE `projectservices`
   ADD KEY `fk_project_services_service` (`service_id`);
 
 --
+-- Indexes for table `queries`
+--
+ALTER TABLE `queries`
+  ADD PRIMARY KEY (`query_id`);
+
+--
 -- Indexes for table `servicerequests`
 --
 ALTER TABLE `servicerequests`
@@ -376,18 +368,6 @@ ALTER TABLE `vehicles`
 --
 -- AUTO_INCREMENT for dumped tables
 --
-
---
--- AUTO_INCREMENT for table `auth_users`
---
-ALTER TABLE `auth_users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT for table `boqitems`
---
-ALTER TABLE `boqitems`
-  MODIFY `BOQItemID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `boqs`
@@ -426,6 +406,12 @@ ALTER TABLE `projectservices`
   MODIFY `ProjectServiceID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `queries`
+--
+ALTER TABLE `queries`
+  MODIFY `query_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
 -- AUTO_INCREMENT for table `servicerequests`
 --
 ALTER TABLE `servicerequests`
@@ -441,7 +427,7 @@ ALTER TABLE `services`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `vehicles`
@@ -452,12 +438,6 @@ ALTER TABLE `vehicles`
 --
 -- Constraints for dumped tables
 --
-
---
--- Constraints for table `boqitems`
---
-ALTER TABLE `boqitems`
-  ADD CONSTRAINT `fk_boqitems_boq` FOREIGN KEY (`BOQID`) REFERENCES `boqs` (`BOQID`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `boqs`
