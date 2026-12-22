@@ -67,12 +67,12 @@ export default function RequestGrid() {
                 </div>
             ) : (
                 <div className="project-cost-grid">
-                    {serviceRequests.map((request) => (
+                    {serviceRequests.map((request, index) => (
                         <article className="project-cost-card my-boq-card" key={request.RequestID}>
                             <div className="my-boq-card-heading">
                                 <div>
-                                    <span className="my-boq-card-eyebrow">Request #{request.RequestID}</span>
-                                    <h3>Service Type: {request.RequestTitle || "Service request"}</h3>
+                                    <span className="my-boq-card-eyebrow">Request #{index + 1}</span>
+                                    <h3>Name: {request.RequestTitle || "Service request"}</h3>
                                 </div>
                                 <span className="my-boq-status">{request.RequestStatus || "Pending"}</span>
                             </div>

@@ -1,7 +1,7 @@
 
 const express = require("express");
 
-const { getServices,DeleteServiceRequest } = require("../controllers/serviceController");
+const { getServices,DeleteServiceRequest,getServicesCart } = require("../controllers/serviceController");
 const { GetAllProjects } = require("../controllers/projectController");
 const { GetAllHeavyVehicles, AddHeavyVehicleRequest } = require("../controllers/vehicleController");
 const { login, register, GetIndividualUser } = require("../controllers/authController");
@@ -12,6 +12,10 @@ const { AddServiceRequest,GetAllBOQ_byID } = require("../controllers/boqControll
 const router = express.Router();
 
 router.get("/services", getServices);
+
+//getServicesCart
+router.get("/services_Names", getServicesCart);
+
 router.get("/projects", GetAllProjects);
 router.get("/vehicles", GetAllHeavyVehicles);
 router.post("/heavyvehiclerequests", authenticateToken, AddHeavyVehicleRequest);

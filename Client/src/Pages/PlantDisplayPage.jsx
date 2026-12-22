@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import PageHero from "../components/PageHero.jsx";
-import { GetAllEntry } from "../Helper/helperFunctions.js"
+import { GetAllEntries } from "../Helper/helperFunctions.js"
 import HireImage from "../../images/Header images/close-up-seeder-attached-tractor-field.jpg"
 import "../css/ProjectCostGrid.css"
 
@@ -29,7 +29,7 @@ export default function PlantDisplayPage
             try {
                 setLoading(true);
                 setError("");
-                const vehicleData = await GetAllEntry("vehicles");
+                const vehicleData = await GetAllEntries("vehicles");
                 if (!Array.isArray(vehicleData)) {
                     throw new Error("Vehicles response was not a list.");
                 }

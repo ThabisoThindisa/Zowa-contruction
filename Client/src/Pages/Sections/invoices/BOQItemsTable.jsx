@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from "react";
-import { GetAllEntry } from "../../../Helper/helperFunctions.js";
+import { GetAllEntries } from "../../../Helper/helperFunctions.js";
 
 export default function BOQItemsTable({
     items,
@@ -18,7 +18,7 @@ export default function BOQItemsTable({
                 setLoading(true);
                 setError("");
 
-                const vehicleData = await GetAllEntry("vehicles");
+                const vehicleData = await GetAllEntries("vehicles");
                 if (!Array.isArray(vehicleData)) {
                     throw new Error("Vehicles response was not a list.");
                 }

@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import ArrowIcon from "./ArrowIcon.jsx";
+const user = JSON.parse(localStorage.getItem("zowa-user"));
 
 const navigation = [
   { label: "Home", href: "/welcome" },
   { label: "About us", href: "/about" },
-  { label: "BOQ & Cost Estimation", href: "/Project_Cost" },
+  { label: "BOQ & Cost Estimation", href: "/Cost_Estimation" },
+  ...(user?.role === "admin"
+    ? [{ label: "Admin Portal", href: "/Admin" }]
+    : []),
   { label: "Our projects", href: "/projects" },
   { label: "Contact", href: "/contact" },
   { label: "Profile", href: "/profile" },
@@ -115,14 +119,16 @@ export default function StructuralLayout() {
   const pageTitles = {
     "/welcome": "Home",
     "/about": "About us",
-    "/Project_Cost": "BOQ & Cost Estimation",
+    "/Cost_Estimation": "BOQ & Cost Estimation",
     "/projects": "Our projects",
-    "/Plant_Invoice": "Plant_Invoice",
+    "/Plant_Invoice": "Plant hire Invoice",
+    "/Admin": "Admin",
     "/Service_Requests": "My Service Requests",
     "/Service_Invoice": "Service_invoice",
     "/Vehicles": "Plant and Machinery hire",
     "/contact": "Contact",
     "/profile": "Profile",
+    "/CreateProject": "Create project.",
     "/login": "Sign in",
     "/register": "Create account",
   };

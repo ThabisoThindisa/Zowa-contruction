@@ -2,7 +2,7 @@
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
 
 //---------Take the api ------------
-export const GetAllEntry = async (urlName) => {
+export const GetAllEntries = async (urlName) => {
    try {
     const path = urlName.startsWith("/") ? urlName : "/" + urlName;
 

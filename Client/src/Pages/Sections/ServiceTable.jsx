@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { GetAllEntry } from "../../Helper/helperFunctions";
+import { GetAllEntries } from "../../Helper/helperFunctions";
 import "../../css/Invoice.css"
 
 
@@ -14,7 +14,7 @@ export default function ServiceTable({ items, updateItem, addItem, removeItem })
         let isCurrent = true;
         const fetchServices = async () => {
             try {
-                const data = await GetAllEntry("services");
+                const data = await GetAllEntries("services");
 
                 if (!Array.isArray(data)) {
                     throw new Error("Services response was not a list.");

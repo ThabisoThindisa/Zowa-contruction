@@ -5,15 +5,17 @@ import StructuralLayout from "./src/components/StructuralLayout";
 
 import Home from "./src/Pages/HomePage";
 import AboutPage from "./src/Pages/AboutPage";
-import Services from "./src/Pages/ServicesPage";
-import Projects from "./src/Pages/ProjectGrid"
+import CostEstimation from "./src/Pages/OurOffers/CostEstimationPage";
+import Projects from "./src/Pages/DisplayProjectGrid"
 import Contact from "./src/Pages/ContactPage";
 import AuthPage from "./src/Pages/AuthPage";
 import ProfilePage from "./src/Pages/ProfilePage";
 import PlantHire from "./src/Pages/PlantDisplayPage";
-import PlantBOQ from "./src/Pages/PlantBOQ";
-import ServiceHire from "./src/Pages/ServiceHire";
-import MyServiceRequests from "./src/Pages/MYServiceRequests";
+import PlantBOQ from "./src/Pages/OurOffers/PlantBOQ";
+import ServiceHire from "./src/Pages/OurOffers/ServiceHire";
+import MyServiceRequests from "./src/Pages/OurOffers/MyServiceRequests";
+import CreateProject from "./src/Pages/Admin/CreateProject";
+import AdminPage from "./src/Pages/Admin/AnalyticalPage"
 
 function AppRoutes() {
     return (
@@ -22,8 +24,10 @@ function AppRoutes() {
                 <Route element={<StructuralLayout />}>
                     <Route path="/welcome" element={<Home />} />
                     <Route path="/about" element={<AboutPage />} />
-                    <Route path="/Project_Cost" element={<Services />} />
+                    <Route path="/Admin" element={<AdminPage />} />
+                    <Route path="/Cost_Estimation" element={<CostEstimation />} />
                     <Route path="/projects" element={<Projects />} />
+                    <Route path="/CreateProject" element={<CreateProject />} />
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/profile" element={<ProfilePage />} />
                     <Route path="/Vehicles" element={<PlantHire />} />

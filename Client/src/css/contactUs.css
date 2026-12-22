@@ -9,7 +9,7 @@
     color: white;
     background:
         linear-gradient(90deg, #092b55, transparent),
-        url("../images/construction.jpg") center/cover;
+        url("../../images/Header images/beautiful-view-construction-site-city-sunset.jpg") center/cover;
 }
 
 .contact-hero h1 {

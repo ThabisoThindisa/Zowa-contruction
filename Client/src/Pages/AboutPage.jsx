@@ -4,7 +4,7 @@ import PageHero, { Eyebrow } from "../components/PageHero.jsx";
 import HeaderImage from "../../images/Header images/dump-truck-pit-mine.jpg";
 import { Link, useNavigate } from "react-router-dom";
 import "../css/about.css"; //Page css
-import { GetAllEntry } from "../Helper/helperFunctions.js"
+import { GetAllEntries } from "../Helper/helperFunctions.js"
 
 export default function AboutPage() {
     const navigate = useNavigate();
@@ -17,7 +17,7 @@ export default function AboutPage() {
 
         const DisplayAllServices = async () => {
             try {
-                const Service_List = await GetAllEntry("services");
+                const Service_List = await GetAllEntries("services");
                 if (!Array.isArray(Service_List)) {
                     throw new Error("No available services..");
                 }
