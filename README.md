@@ -36,7 +36,7 @@ The API runs on http://localhost:5000. Registration creates both a `users` recor
 
 ## Admin Login details
 - First name: Zowa
-- Last name: Thindisa
+- Last name: admin
 - Email: admin@zowa.co.za
 - Password: Admin@1234
 
