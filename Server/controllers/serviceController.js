@@ -40,11 +40,18 @@ const getServicesCart = async (req, res) => {
 
 const DeleteServiceRequest = async (req, res) => {
     try {
-        const { RequestID } = req.params;
+        const { requestId } = req.params;
+
+        if (!/^\d+$/.test(requestId)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid service request ID"
+            });
+        }
 
         const [result] = await pool.query(
-            "DELETE FROM servicerequests WHERE RequestID = ?",
-            [RequestID]
+            "DELETE FROM servicerequests WHERE RequestID = ? AND user_id = ?",
+            [requestId, req.auth.userId]
         );
 
         if (result.affectedRows === 0) {

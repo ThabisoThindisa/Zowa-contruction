@@ -28,12 +28,13 @@ export default function RequestGrid() {
 
     //------------Hadle deleting individual request
     const handleDelete = async (requestId) => {
+        const normalizedRequestId = String(requestId);
         setDeleteError("");
-        setDeletingRequestId(requestId);
+        setDeletingRequestId(normalizedRequestId);
         try {
             await deleteRequest(requestId);
             setServiceRequests((requests) =>
-                requests.filter((request) => String(request.RequestID) !== String(requestId))
+                requests.filter((request) => String(request.RequestID) !== normalizedRequestId)
             );
         } catch (error) {
             setDeleteError(error instanceof Error ? error.message : "Unable to delete this request.");
@@ -102,9 +103,9 @@ export default function RequestGrid() {
                                 className="delete-request-button"
                                 type="button"
                                 onClick={() => handleDelete(request.RequestID)}
-                                disabled={deletingRequestId === request.RequestID}
+                                disabled={String(deletingRequestId) === String(request.RequestID)}
                             >
-                                {deletingRequestId === request.RequestID ? "Deleting..." : "Delete request"}
+                                {String(deletingRequestId) === String(request.RequestID) ? "Deleting..." : "Delete request"}
                             </button>
                         </article>
                     ))}
