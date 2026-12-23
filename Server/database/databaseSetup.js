@@ -46,14 +46,7 @@ const initializeDatabase = async () => {
             return;
         }
 
-        // Read your original SQL export
-        const sqlPath = path.join(
-            __dirname,
-            "..",
-            "..",
-            "Database",
-            "zowa_civilworks.sql"
-        );
+        const sqlPath = path.join(__dirname, "zowa_civilworks.sql");
 
         if (!fs.existsSync(sqlPath)) {
             throw new Error("Database SQL file was not found.");

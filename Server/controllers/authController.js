@@ -64,7 +64,7 @@ const register = async (req, res) => {
     );
     const user = {
       id: result.insertId,
-      name: `${firstName} ${lastName}`,
+      name: firstName + " " + lastName,
       firstName,
       lastName,
       email,
@@ -152,4 +152,4 @@ const GetIndividualUser = async (req, res) => {
   }
 };
 
-module.exports = { initializeAuthTable, login, register,GetIndividualUser };
+module.exports = { initializeAuthTable, login, register, GetIndividualUser };
