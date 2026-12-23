@@ -35,8 +35,11 @@ The API runs on http://localhost:5000. Registration creates both a `users` recor
 - The authentication cookie uses `SameSite=Lax`; deploy the client and API on the same site or proxy API requests through the client origin so browsers send the session cookie.
 
 ## Admin Login details
-Email: Homes@gmail.com
-Password: Homes@2026
+First name: Zowa
+Last name: Thindisa
+Phone number: 076432754291
+Email: admin@zowa.co.za
+Password: Admin@1234
 
 ## Screenshots
 Display screenshot `.\FosterHomes\ScreenShots`
