@@ -1,21 +1,32 @@
 import React, { useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import ArrowIcon from "./ArrowIcon.jsx";
-const user = JSON.parse(localStorage.getItem("zowa-user"));
-
-const navigation = [
+const baseNavigation = [
   { label: "Home", href: "/welcome" },
   { label: "About us", href: "/about" },
   { label: "BOQ & Cost Estimation", href: "/Cost_Estimation" },
-  ...(user?.role === "admin"
-    ? [{ label: "Admin Portal", href: "/Admin" }]
-    : []),
   { label: "Our projects", href: "/projects" },
   { label: "Contact", href: "/contact" },
   { label: "Profile", href: "/profile" },
 ];
 
+function getStoredUser() {
+  try {
+    return JSON.parse(window.localStorage.getItem("zowa-user") || "null");
+  } catch {
+    return null;
+  }
+}
 
+function getNavigation(user) {
+  return [
+    ...baseNavigation.slice(0, 3),
+    ...(user?.role === "admin" || user?.u_role === "admin"
+      ? [{ label: "Admin Portal", href: "/Admin" }]
+      : []),
+    ...baseNavigation.slice(3),
+  ];
+}
 
 function Brand({ footer = false }) {
   return (
@@ -34,7 +45,7 @@ function Brand({ footer = false }) {
   );
 }
 
-function SiteHeader({ activePath, isAuthenticated, onSignOut }) {
+function SiteHeader({ activePath, isAuthenticated, navigation, onSignOut }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   function closeMenu() {
@@ -90,7 +101,7 @@ function SiteHeader({ activePath, isAuthenticated, onSignOut }) {
   );
 }
 
-function SiteFooter() {
+function SiteFooter({ navigation }) {
   return (
     <footer className="site-footer">
       <div className="footer-main page-width">
@@ -113,9 +124,11 @@ function SiteFooter() {
 
 export default function StructuralLayout() {
   const { pathname } = useLocation();
+  const [user, setUser] = useState(getStoredUser);
   const [isAuthenticated, setIsAuthenticated] = useState(
     () => Boolean(window.localStorage.getItem("zowa-token"))
   );
+  const navigation = getNavigation(user);
   const pageTitles = {
     "/welcome": "Home",
     "/about": "About us",
@@ -140,6 +153,7 @@ export default function StructuralLayout() {
 
   useEffect(() => {
     function syncAuthentication() {
+      setUser(getStoredUser());
       setIsAuthenticated(Boolean(window.localStorage.getItem("zowa-token")));
     }
 
@@ -154,6 +168,7 @@ export default function StructuralLayout() {
   function handleSignOut() {
     window.localStorage.removeItem("zowa-token");
     window.localStorage.removeItem("zowa-user");
+    setUser(null);
     setIsAuthenticated(false);
   }
 
@@ -164,10 +179,11 @@ export default function StructuralLayout() {
       <SiteHeader
         activePath={pathname === "/" ? null : pathname}
         isAuthenticated={isAuthenticated}
+        navigation={navigation}
         onSignOut={handleSignOut}
       />
       <main id="main-content"><Outlet /></main>
-      <SiteFooter />
+      <SiteFooter navigation={navigation} />
     </>
   );
 }
