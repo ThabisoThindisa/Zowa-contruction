@@ -1,7 +1,7 @@
 //My api port
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
 
-//---------Take the api ------------
+//---------Take every entry from each ------------
 export const GetAllEntries = async (urlName) => {
    try {
     const path = urlName.startsWith("/") ? urlName : "/" + urlName;
@@ -60,7 +60,7 @@ export const formatDateTime = (dateValue) => {
 //---------------------test-----------------------
 export const getEntryById = async (EntryID,urlName) => {
 
-    if (!EntryID) {
+    if (!Number.isInteger(Number(EntryID)) || Number(EntryID) <= 0) {
         throw new Error("User ID not found");
     }
 
@@ -191,6 +191,7 @@ export const getUserInfo = (
     };
 };
 
+//-------------Delete based on their ID--------
 export const deleteRequest = async (requestId) => {
     if (!Number.isInteger(Number(requestId)) || Number(requestId) <= 0) {
         throw new Error("Invalid service request ID.");
@@ -217,4 +218,64 @@ export const deleteRequest = async (requestId) => {
     }
 
     return data;
+};
+
+
+//------------------Function to use for useEffects-------
+export const getCollection = async (
+    API_Request,
+    CartegoryName,
+    setServiceNames,
+    setLoading,
+    setError
+) => {
+    try {
+        setLoading(true);
+        setError("");
+
+        const ServiceData = await GetAllEntries(API_Request);
+
+        if (!Array.isArray(ServiceData)) {
+            throw new Error(CartegoryName + " response was not a list.");
+        }
+
+        setServiceNames(ServiceData);
+
+    } catch (fetchError) {
+        console.error("Error fetching "+ CartegoryName +":", fetchError);
+
+        setError(fetchError.message || "Failed to retrieve "+ CartegoryName+ ".");
+
+    } finally {
+        setLoading(false);
+    }
+};
+
+
+//----Helper function for retrive all data collect from table
+export const fetchAllData = async (
+    urlName,
+    setData,
+    setLoading,
+    setError
+) => {
+    try {
+        setLoading(true);
+        setError("");
+
+        const data = await GetAllEntries(urlName);
+
+        if (!Array.isArray(data)) {
+            throw new Error("Response was not a list.");
+        }
+
+        setData(data);
+
+    } catch (fetchError) {
+        console.error("Error fetching data:", fetchError);
+        setError(fetchError.message || "Failed to retrieve data.");
+
+    } finally {
+        setLoading(false);
+    }
 };

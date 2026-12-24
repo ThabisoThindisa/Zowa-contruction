@@ -4,7 +4,7 @@ import PageHero, { Eyebrow } from "../components/PageHero.jsx";
 import HeaderImage from "../../images/Header images/dump-truck-pit-mine.jpg";
 import { Link, useNavigate } from "react-router-dom";
 import "../css/about.css"; //Page css
-import { GetAllEntries } from "../Helper/helperFunctions.js"
+import { fetchAllData } from "../Helper/helperFunctions.js"
 
 export default function AboutPage() {
     const navigate = useNavigate();
@@ -12,27 +12,15 @@ export default function AboutPage() {
     const [Error, setError] = useState("");
     const [Loading, setLoading] = useState("");
 
-    //Get the services from the Server.
+    ///-----Retrieve all the Services available----
     useEffect(() => {
-
-        const DisplayAllServices = async () => {
-            try {
-                const Service_List = await GetAllEntries("services");
-                if (!Array.isArray(Service_List)) {
-                    throw new Error("No available services..");
-                }
-                setOurServises(Service_List);
-            } catch (fetchError) {
-                setError(fetchError instanceof Error ? fetchError.message : "Unable to load projects.");
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        DisplayAllServices()
-
-    }, [])
-
+        fetchAllData(
+            "services",
+            setOurServises,
+            setLoading,
+            setError
+        );
+    }, []);
 
 
     return (

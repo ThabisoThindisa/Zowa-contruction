@@ -1,5 +1,5 @@
 import { getUserId } from "../../utils/auth.js";
-import { getUserBOQ, deleteRequest } from "../../Helper/helperFunctions.js";
+import { getUserBOQ, deleteRequest, fetchAllData } from "../../Helper/helperFunctions.js";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../../css/AdminStatistics.css";
@@ -67,6 +67,7 @@ export default function ReviewRequest() {
                     <Link className="my-boq-action" to="/Service_Invoice">Create a request</Link>
                 </div>
             ) : (
+
                 <div className="project-cost-grid">
                     {serviceRequests.map((request, index) => (
                         <article className="project-cost-card my-boq-card" key={request.RequestID}>

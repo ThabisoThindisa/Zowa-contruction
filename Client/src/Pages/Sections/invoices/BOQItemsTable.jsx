@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from "react";
-import { GetAllEntries } from "../../../Helper/helperFunctions.js";
+import { fetchAllData } from "../../../Helper/helperFunctions.js";
 
 export default function BOQItemsTable({
     items,
@@ -12,27 +12,14 @@ export default function BOQItemsTable({
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
+    ///-----Retrieve all the vehicles for hire----
     useEffect(() => {
-        const fetchVehicles = async () => {
-            try {
-                setLoading(true);
-                setError("");
-
-                const vehicleData = await GetAllEntries("vehicles");
-                if (!Array.isArray(vehicleData)) {
-                    throw new Error("Vehicles response was not a list.");
-                }
-
-                setVehicles(vehicleData);
-            } catch (error) {
-                console.error("Error fetching vehicles:", error);
-                setError(error.message || "Failed to retrieve vehicles.");
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchVehicles();
+        fetchAllData(
+            "vehicles",
+            setVehicles,
+            setLoading,
+            setError
+        );
     }, []);
 
     return (

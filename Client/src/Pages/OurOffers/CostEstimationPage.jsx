@@ -3,7 +3,7 @@ import PageHero from "../../components/PageHero.jsx";
 import BOQ from "../Sections/BOQ.jsx"
 import image from '../../../images/Header images/new-recently-built-highway-brcko-district-bosnia-herzegovina.jpg'
 import { useNavigate } from "react-router-dom";
-import { GetAllEntries } from "../../Helper/helperFunctions.js"
+import { fetchAllData } from "../../Helper/helperFunctions.js"
 import "../../css/ProjectCostGrid.css"
 
 export default function ServicesPage() {
@@ -25,25 +25,15 @@ export default function ServicesPage() {
         return imageName ? `${API_BASE_URL}/images/${encodeURIComponent(imageName)}` : "";
     };
 
-    useEffect(() => {
-        const fetchVehicles = async () => {
-            try {
-                setLoading(true);
-                setError("");
-                const vehicleData = await GetAllEntries("vehicles");
-                if (!Array.isArray(vehicleData)) {
-                    throw new Error("Vehicles response was not a list.");
-                }
-                setAllVehicles(vehicleData);
-            } catch (fetchError) {
-                console.error("Error fetching vehicles:", fetchError);
-                setError(fetchError.message || "Failed to retrieve vehicles.");
-            } finally {
-                setLoading(false);
-            }
-        };
 
-        fetchVehicles();
+    //Retrieve vehicles
+    useEffect(() => {
+        fetchAllData(
+            "vehicles",
+            setAllVehicles,
+            setLoading,
+            setError
+        );
     }, []);
 
     return (

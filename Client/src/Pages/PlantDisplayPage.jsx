@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import PageHero from "../components/PageHero.jsx";
-import { GetAllEntries } from "../Helper/helperFunctions.js"
+import { fetchAllData } from "../Helper/helperFunctions.js"
 import HireImage from "../../images/Header images/close-up-seeder-attached-tractor-field.jpg"
 import "../css/ProjectCostGrid.css"
 
@@ -24,28 +24,15 @@ export default function PlantDisplayPage
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
+    ///-----Retrieve all the vehicles for hire----
     useEffect(() => {
-        const fetchVehicles = async () => {
-            try {
-                setLoading(true);
-                setError("");
-                const vehicleData = await GetAllEntries("vehicles");
-                if (!Array.isArray(vehicleData)) {
-                    throw new Error("Vehicles response was not a list.");
-                }
-                setAllVehicles(vehicleData);
-            } catch (fetchError) {
-                console.error("Error fetching vehicles:", fetchError);
-                setError(fetchError.message || "Failed to retrieve vehicles.");
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchVehicles();
+        fetchAllData(
+            "vehicles",
+            setAllVehicles,
+            setLoading,
+            setError
+        );
     }, []);
-
-
 
     return (
         <>

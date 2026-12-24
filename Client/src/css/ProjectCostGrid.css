@@ -308,3 +308,19 @@
 .project-cost-card:hover .project-cost-image img {
     transform: scale(1.05);
 }
+
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    width: min(1200px, calc(100% - 48px));
+    margin: 48px auto 0;
+}
+
+.grid-container > div {
+    padding: 20px;
+    background-color: #5437c0;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}

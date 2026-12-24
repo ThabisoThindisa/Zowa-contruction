@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import "../css/ProjectGrid.css";
 import PageHero from "../components/PageHero.jsx";
 import ProjectImage from "../../images/steel-pipelines-cables-plant.jpg"
-import { GetAllEntries, formatDateTime } from "../Helper/helperFunctions.js"
+import { fetchAllData, formatDateTime } from "../Helper/helperFunctions.js"
 import HeaderImage from "../../images/Header images/autumn-scenery-with-river.jpg"
 
 //ProjectsPage
@@ -18,25 +18,15 @@ export default function DisplayProjectGrid() {
     const [statusFilter, setStatusFilter] = useState("All Statuses");
     const [locationFilter, setLocationFilter] = useState("All Locations");
 
+    ///-----Retrieve all the projects for hire----
     useEffect(() => {
-
-        const fetchProjects = async () => {
-            try {
-                const ProjectList = await GetAllEntries("projects");
-                if (!Array.isArray(ProjectList)) {
-                    throw new Error("The projects response is not a list.");
-                }
-                setAllProjects(ProjectList);
-            } catch (fetchError) {
-                setError(fetchError instanceof Error ? fetchError.message : "Unable to load projects.");
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        fetchProjects()
-
-    }, [])
+        fetchAllData(
+            "projects",
+            setAllProjects,
+            setLoading,
+            setError
+        );
+    }, []);
 
 
     const locations = [

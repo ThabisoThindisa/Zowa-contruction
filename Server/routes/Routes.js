@@ -5,7 +5,7 @@ const { getServices,DeleteServiceRequest,getServicesCart } = require("../control
 const { GetAllProjects } = require("../controllers/projectController");
 const { GetAllHeavyVehicles, AddHeavyVehicleRequest } = require("../controllers/vehicleController");
 const { login, register, GetIndividualUser } = require("../controllers/authController");
-const { AddQuery } = require("../controllers/queryController");
+const { AddQuery,RetriveQueries } = require("../controllers/queryController");
 const { authenticateToken } = require("../middleware/authMiddleware");
 const { AddServiceRequest,GetAllBOQ_byID } = require("../controllers/boqController");
 
@@ -17,6 +17,7 @@ router.get("/services", getServices);
 router.get("/services_Names", getServicesCart);
 
 router.get("/projects", GetAllProjects);
+router.get("/Review/Query", RetriveQueries);
 router.get("/vehicles", GetAllHeavyVehicles);
 router.post("/heavyvehiclerequests", authenticateToken, AddHeavyVehicleRequest);
 router.post("/auth/register", register);
