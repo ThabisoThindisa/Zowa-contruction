@@ -14,7 +14,7 @@ import {
 
 import PageHero from "../../components/PageHero";
 import ProfileImage from "../../../images/Header images/black-businessman-using-computer-laptop.jpg";
-import "../../css/ProjectCostGrid.css";
+import "../../css/Analytical.css";
 import { fetchAllData } from "../../Helper/helperFunctions";
 
 export default function AnalyticalPage() {
@@ -51,43 +51,7 @@ export default function AnalyticalPage() {
         );
     }, []);
 
-
-    const renderServiceState = () => {
-        if (Graph_Loading) {
-            return <p role="status">Loading services...</p>;
-        }
-
-        if (Graph_Error) {
-            return <p className="error-message" role="alert">{Graph_Error}</p>;
-        }
-
-        if (serviceNames.length === 0) {
-            return <p>No services are available.</p>;
-        }
-
-        return null;
-    };
-
-    const QueryState = () => {
-
-        if (Query_Loading) {
-            return <p role="status">User Query...</p>;
-        }
-
-        if (Q_Error) {
-            return <p className="error-message" role="alert">{Q_Error}</p>;
-        }
-
-        if (AllQueries.length === 0) {
-            return <p>No Query are available.</p>;
-        }
-
-        return null;
-    };
-
-
     const renderDisplay = (Entry, message, D_Loading, D_Error) => {
-
         if (D_Loading) {
             return <p role="status">Loading the {message}...</p>;
         }
@@ -101,8 +65,7 @@ export default function AnalyticalPage() {
         }
 
         return null;
-    };
-
+    }
     return (
         <>
             <PageHero
@@ -113,7 +76,9 @@ export default function AnalyticalPage() {
             />
 
             {/*      */}
+            <h3 className="Bar-label" >Review Queries from the users</h3>
             <section className="grid-container">
+
                 {renderDisplay(AllQueries, "Queries", Query_Loading, Q_Error)}
                 {AllQueries.map((Query, index) => (
                     <div key={Query.query_id}>
@@ -123,7 +88,19 @@ export default function AnalyticalPage() {
                         <p><strong>Message:</strong> {Query.query_message}</p>
                         <p><strong>Status:</strong> {Query.query_status}</p>
                         <p><strong>Date:</strong> {Query.created_at ? new Date(Query.created_at).toLocaleString() : "Unknown"}</p>
+                        <div className="button-container">
+
+                            <button>
+                                Answer Query
+                            </button>
+                            <button>
+                                Delete Query
+                            </button>
+                        </div>
+
+
                     </div>
+
                 ))}
 
             </section>
@@ -132,12 +109,7 @@ export default function AnalyticalPage() {
 
                     <div className="chart-container">
 
-                        <h3 style={{
-                            fontFamily: "Arial, sans-serif",
-                            fontSize: "34px",
-                            fontWeight: "600",
-                            color: "#062914"
-                        }}>Number of Projects per Service Category</h3>
+                        <h3 className="Bar-label" >Number of Projects per Service Category</h3>
 
                         {renderDisplay(serviceNames, "Services", Graph_Loading, Graph_Error)}
 

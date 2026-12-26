@@ -1,0 +1,41 @@
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    width: min(1200px, calc(100% - 48px));
+    margin: 48px auto 0;
+}
+
+.grid-container > div {
+    padding: 20px;
+    background-color: #a9adb3;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.Bar-label {
+    font-family: Arial, sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: #062914;
+
+}
+
+.button-container {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+button {
+    background-color: blue;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
