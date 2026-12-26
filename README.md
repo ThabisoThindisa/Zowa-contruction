@@ -88,27 +88,6 @@ Before running the application, ensure that the following software is installed:
 5. Open the XAMPP Control Panel.
 6. Start Apache and MySQL.
 
-**Step 2: Import the Database**
-
-1. Open your browser.
-2. Navigate to `http://localhost/phpmyadmin`.
-3. Create a database named:
-
-```sql
-zowa_civilworks
-```
-
-4. Select the newly created database.
-5. Navigate to the Import tab.
-6. Select the supplied database file:
-
-```text
-./Zowa-contruction/Database/zowa_civilworks.sql
-```
-
-7. Click Import to execute the SQL file.
-8. Verify that the database tables have been created successfully.
-
 ### 2. Install Node.js
 
 1. Visit the official [Node.js website](https://nodejs.org/).
