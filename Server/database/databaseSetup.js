@@ -20,6 +20,9 @@ const initializeDatabase = async () => {
             port: Number(process.env.DB_PORT || 3306),
             user: process.env.DB_USER || "root",
             password: process.env.DB_PASSWORD || "",
+            ssl: process.env.DB_SSL === "true"
+                ? { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== "false" }
+                : undefined,
             multipleStatements: true
         });
 
@@ -77,7 +80,14 @@ const initializeDatabase = async () => {
         });
 
     } catch (error) {
-        console.error("Database initialization error:", error.message);
+        console.error("Database initialization error:", {
+            message: error.message,
+            code: error.code,
+            errno: error.errno,
+            syscall: error.syscall,
+            address: error.address,
+            port: error.port
+        });
         throw error;
     } finally {
         if (connection) {
