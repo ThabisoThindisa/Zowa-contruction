@@ -1,18 +1,234 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zowa contruction</title>
+
+    <title>ZOWA CIVIL & INFRASTRUCTURE | Hosting Links</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            color: #252525;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background: #245c3b;
+            color: white;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #e67e22;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #e0e9e3;
+        }
+
+        /* Main content */
+        main {
+            flex: 1;
+            width: 90%;
+            max-width: 1100px;
+            margin: 70px auto;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .welcome h1 {
+            font-size: 36px;
+            color: #245c3b;
+            margin-bottom: 15px;
+        }
+
+        .welcome p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Hosting cards */
+        .hosting-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .hosting-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            transition: 0.3s ease;
+            border-top: 4px solid #245c3b;
+        }
+
+        .hosting-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .hosting-card .icon {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hosting-card h2 {
+            color: #245c3b;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .hosting-card p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .hosting-card a {
+            display: inline-block;
+            background: #245c3b;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hosting-card a:hover {
+            background: #e67e22;
+        }
+
+        /* Footer */
+        footer {
+            background: #252525;
+            color: #ccc;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+
+            main {
+                margin: 45px auto;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Welcome to Zowa contruction hostig links</h1>
+    <header>
+        <div class="logo">
+            ZOWA <span>CIVIL & INFRASTRUCTURE</span>
+        </div>
 
-    <a href="https://zowaconstruction.netlify.app/" target="_blank">
-        Client (Front-End)
-    </a>
+        <p>Hosting & Project Access Portal</p>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <h1>Welcome to ZOWA Hosting Portal</h1>
+
+            <p>
+                Access the hosted applications and services
+                developed for ZOWA CIVIL & INFRASTRUCTURE.
+                Select a platform below to continue.
+            </p>
+        </section>
+
+        <section class="hosting-container">
+
+            <!-- Client Frontend -->
+            <div class="hosting-card">
+                <div class="icon">🌐</div>
+
+                <h2>Client Application</h2>
+
+                <p>
+                    Access the official ZOWA website.
+                    Explore our construction services,
+                    projects and business information.
+                </p>
+
+                <a href="https://zowaconstruction.netlify.app/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Open Client Website →
+                </a>
+            </div>
+
+            <!-- Add more hosting links here -->
+            <div class="hosting-card">
+                <div class="icon">⚙️</div>
+
+                <h2>Backend API</h2>
+
+                <p>
+                    Backend server and API services
+                    for application functionality
+                    and database communication.
+                </p>
+
+                <a href="#" target="_blank">
+                    API Access →
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            &copy; 2026 ZOWA CIVIL & INFRASTRUCTURE.
+            All Rights Reserved.
+        </p>
+    </footer>
 
 </body>
 </html>
+
